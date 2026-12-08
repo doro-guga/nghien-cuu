@@ -1,0 +1,3890 @@
+{
+  "created_on": "2026-12-07",
+  "source_notebook": "python_desque2_lung/Binary/ensemble/dat ver 4.ipynb",
+  "source_notebook_sha256": "8e4c7106ff671c5330710e23904a7b24f0654166abdaf620eace2afa7977f71b",
+  "source_cells": [
+    {
+      "cell0": 1,
+      "source_sha256": "07967a5333c44d2c5a9257e0b6a54c8ec56e878eedac5236b007dbbaee039b63",
+      "source_characters": 90317
+    },
+    {
+      "cell0": 3,
+      "source_sha256": "9e2927cbb8bb7c8ca17be0563dee5725d022bcfd12674fe53571ab208ce431a9",
+      "source_characters": 21660
+    },
+    {
+      "cell0": 5,
+      "source_sha256": "064f658c57af3143fd1ffb7669e634a05bf321d8787732f87ba8ee6632026c85",
+      "source_characters": 18706
+    },
+    {
+      "cell0": 7,
+      "source_sha256": "28332a4034ac7ddface5772fb306922bd95b2139b37d9c0ab5a880e2fd9e328d",
+      "source_characters": 18116
+    },
+    {
+      "cell0": 29,
+      "source_sha256": "10b563d2d171f73f8536942809ed26318c49b921b3294f1cae7979183d2e8a22",
+      "source_characters": 18808
+    }
+  ],
+  "destination": "src/tepvote/engine.py",
+  "destination_sha256": "e672ccc2b6d23a79cae8eacf1df63c0e33b3a95119b4e393b8990fd48067208a",
+  "transformations": [
+    "Exact numerical function/class source preserved in shared original namespace.",
+    "Removed ensure() automatic installer, its invocation and installer-only imports.",
+    "Removed module-level Config construction, hardcoded paths, backend mutation, global warning suppression and device autodetection.",
+    "Changed only Config.project_root, Config.data_dir and Config.out_dir defaults to environment/portable relative defaults.",
+    "Added configure(cfg, device) to bind paths/global weights and clear earlier run objects; no training/data read/output directory creation.",
+    "Preserved legacy nested_k_cv/repeated_nested_cv aliases before cell5 v4 threshold overrides.",
+    "Merged definitions/imports/constants from cells3,5,7 and imports/function fromcell29; omitted cell29 immediate analysis call.",
+    "Retained optional SHAP import and explicit SCIPY_ARRAY_API setdefault compatibility setting."
+  ],
+  "changed_Config_defaults": [
+    "project_root",
+    "data_dir",
+    "out_dir"
+  ],
+  "preserved_functions": [
+    {
+      "cell0": 1,
+      "name": "seed_everything",
+      "source_lines": [
+        222,
+        225
+      ],
+      "destination_lines": [
+        219,
+        222
+      ],
+      "ast_sha256": "5e9a11aed0ad303dbaa5cdc9800ad061bbae9b818486ad4f59679bb618a55779",
+      "source_sha256": "cdda4d3e8b67604126b6304656a0c8c790150284412aa0e717a9852d44ab6973",
+      "exact_source_preserved": true
+    },
+    {
+      "cell0": 1,
+      "name": "print_versions",
+      "source_lines": [
+        228,
+        239
+      ],
+      "destination_lines": [
+        224,
+        235
+      ],
+      "ast_sha256": "3a9763888619020750a17da4bf21b9bc1d0aa6965d12f58e24d9eb690d431025",
+      "source_sha256": "5fb1ea21b9d7344f4473053c7e5a025e62be425d07c7ac2344035f02d1f2d6b8",
+      "exact_source_preserved": true
+    },
+    {
+      "cell0": 1,
+      "name": "dump_hyperparameters",
+      "source_lines": [
+        242,
+        245
+      ],
+      "destination_lines": [
+        237,
+        240
+      ],
+      "ast_sha256": "598ccc8e534afd32d737ff56987a266b352298bb5ee8d7ea8ef87ac0283615e6",
+      "source_sha256": "b2175d80408a20fba710038c9d890bc1efd7c3d047042d200685d68b09544de2",
+      "exact_source_preserved": true
+    },
+    {
+      "cell0": 1,
+      "name": "fit_norm",
+      "source_lines": [
+        251,
+        255
+      ],
+      "destination_lines": [
+        242,
+        246
+      ],
+      "ast_sha256": "e4de5bfa351ca8bcc70587b7c4aae38af9284050d90926e1ba5779a7b067ef7e",
+      "source_sha256": "f7187fbd6940ff2378da1fb6dcc9a507c7238c5dca5c73a24df82d1ec63e2167",
+      "exact_source_preserved": true
+    },
+    {
+      "cell0": 1,
+      "name": "vst_closed_form",
+      "source_lines": [
+        258,
+        259
+      ],
+      "destination_lines": [
+        248,
+        249
+      ],
+      "ast_sha256": "2dd8b219079b2cf7aa092d406e132e1ab6305234bed8e276ae1aec2b17fdb31a",
+      "source_sha256": "0991681b816f920ab940ac4d27a3528865f57d476baa9ea3cf148083dc3eacd3",
+      "exact_source_preserved": true
+    },
+    {
+      "cell0": 1,
+      "name": "apply_vst",
+      "source_lines": [
+        262,
+        268
+      ],
+      "destination_lines": [
+        251,
+        257
+      ],
+      "ast_sha256": "b609766d62657a773b31678168b642955e7f968f9c4abc5939978fa45dd6eb9f",
+      "source_sha256": "f9eca23e14466a7cab961aafb0c26ce22cd472f45b8784f8f231b8f787e08396",
+      "exact_source_preserved": true
+    },
+    {
+      "cell0": 1,
+      "name": "_trend_coeffs",
+      "source_lines": [
+        271,
+        283
+      ],
+      "destination_lines": [
+        259,
+        271
+      ],
+      "ast_sha256": "a13e5f7a018cedc64dc692dde4bd09e214dd79c057da6df5604be06d6bbec81f",
+      "source_sha256": "e00d1a5b6e62c9c706c4f62637d102925fed223104f01ed89bab8e539555d37a",
+      "exact_source_preserved": true
+    },
+    {
+      "cell0": 1,
+      "name": "run_deseq2",
+      "source_lines": [
+        286,
+        301
+      ],
+      "destination_lines": [
+        273,
+        288
+      ],
+      "ast_sha256": "9569cde29bf058e7a68a1cb3ebcc4bd0c1938869bcdc0531ede9ea082a741a45",
+      "source_sha256": "aa83ceff3fe16d7ca34b4efa83c62af5c99bcac2d50617ebadc42ca2c4f11b3b",
+      "exact_source_preserved": true
+    },
+    {
+      "cell0": 1,
+      "name": "select_deg",
+      "source_lines": [
+        304,
+        310
+      ],
+      "destination_lines": [
+        290,
+        296
+      ],
+      "ast_sha256": "94b1b964fb1c790914bd0b66188f368ea2d6aa6a7801cb2b3a0a6bc642ae5605",
+      "source_sha256": "7054ec89992fa740f365ba6102e554d81b07d9b822ade10cbaa3d7c3171963c3",
+      "exact_source_preserved": true
+    },
+    {
+      "cell0": 1,
+      "name": "build_representation",
+      "source_lines": [
+        313,
+        334
+      ],
+      "destination_lines": [
+        298,
+        319
+      ],
+      "ast_sha256": "3b5c2409c69e57aa8a884d95a640183885fd5e9cfb5c47dfca7d09d8e67a160c",
+      "source_sha256": "121629a03597a3cd7b4b7d34ee8fdea729d9ccb548d7b830174015076831b4b7",
+      "exact_source_preserved": true
+    },
+    {
+      "cell0": 1,
+      "name": "make_sig",
+      "source_lines": [
+        337,
+        338
+      ],
+      "destination_lines": [
+        321,
+        322
+      ],
+      "ast_sha256": "7abed94c6dd6d1eb8e81f5fe859240725e8bd65d36333101f548a428a6b5832e",
+      "source_sha256": "a8882c7ea3e2f49a22a863fc8ab354319dd107cbc40b6c325303201661a11758",
+      "exact_source_preserved": true
+    },
+    {
+      "cell0": 1,
+      "name": "get_preprocessing",
+      "source_lines": [
+        341,
+        362
+      ],
+      "destination_lines": [
+        324,
+        345
+      ],
+      "ast_sha256": "12aea0ceaf4d09a9865b3ab58800138715ccda48cc29d899dc300c254e7b12b2",
+      "source_sha256": "7a9dfc3eb1e15e5179ba048a259a90e75d723105d114e38a9cea96efc06a0c3a",
+      "exact_source_preserved": true
+    },
+    {
+      "cell0": 1,
+      "name": "soft_vote",
+      "source_lines": [
+        368,
+        370
+      ],
+      "destination_lines": [
+        347,
+        349
+      ],
+      "ast_sha256": "9938ca482f7ac9e9d39efd71c0825d2f4e3ca39a77320e8b2c5e6fe3a74697ba",
+      "source_sha256": "e290981e18ce52d9e71374e2cd2ad842066be5e34b7602199f2e445e34ec53f6",
+      "exact_source_preserved": true
+    },
+    {
+      "cell0": 1,
+      "name": "youden_threshold",
+      "source_lines": [
+        373,
+        376
+      ],
+      "destination_lines": [
+        351,
+        354
+      ],
+      "ast_sha256": "fdde85af9ac5623125b773f9ed0dfe1ee987ef9ec673ebb6395e7261e364c289",
+      "source_sha256": "22f97262de55549afab5b34d57575225df603a08959b648e79accd38422fdc33",
+      "exact_source_preserved": true
+    },
+    {
+      "cell0": 1,
+      "name": "lofo_thresholds",
+      "source_lines": [
+        379,
+        386
+      ],
+      "destination_lines": [
+        356,
+        363
+      ],
+      "ast_sha256": "df6dff72dd4fcdabbf62534b156cc9e3e4e1086171a1cc20411815d96d2b975c",
+      "source_sha256": "db21a6f2b412167bd373c9fc882a262345b643d236bf3feaaaf3a4a2d5b2ba5c",
+      "exact_source_preserved": true
+    },
+    {
+      "cell0": 1,
+      "name": "metrics_at",
+      "source_lines": [
+        389,
+        404
+      ],
+      "destination_lines": [
+        365,
+        380
+      ],
+      "ast_sha256": "71d917dd0299be5a3626f5b9f8e5077c42ba61c2a94ec400f080198012a55783",
+      "source_sha256": "f6730e63cb8e2764914c741a3ffa8fe1486e4d1c0283be81a53ffaa194a3769e",
+      "exact_source_preserved": true
+    },
+    {
+      "cell0": 1,
+      "name": "_smote",
+      "source_lines": [
+        407,
+        410
+      ],
+      "destination_lines": [
+        382,
+        385
+      ],
+      "ast_sha256": "59c7d57d24e3181a8ddea937c47e544808b3b46be1812bc0fe1175d1940ba30f",
+      "source_sha256": "0379b505f75b000c47521d58ca5b04c6178439e099ed75509d44c537ab571879",
+      "exact_source_preserved": true
+    },
+    {
+      "cell0": 1,
+      "name": "_split",
+      "source_lines": [
+        413,
+        414
+      ],
+      "destination_lines": [
+        387,
+        388
+      ],
+      "ast_sha256": "9ba922b25bf9cfdef58bb826c653d56eaa68ec14c4d4921a81cf6771ed1dcbf3",
+      "source_sha256": "a8aabbd4136e4deaed734ab59caeb4ee406c649b6672bed14fe27cdb7ff2f91c",
+      "exact_source_preserved": true
+    },
+    {
+      "cell0": 1,
+      "name": "_smote_split",
+      "source_lines": [
+        417,
+        420
+      ],
+      "destination_lines": [
+        390,
+        393
+      ],
+      "ast_sha256": "c7ac6e1909ae069e8f8e9eb62b2b079d41b66d6373523b31ffba7790e90c5de5",
+      "source_sha256": "7e6b30b3367eb74f8c87d882d0279238ce96d868fef0cf5f6eaedf6fd9b223a1",
+      "exact_source_preserved": true
+    },
+    {
+      "cell0": 1,
+      "name": "fit_svm",
+      "source_lines": [
+        423,
+        426
+      ],
+      "destination_lines": [
+        395,
+        398
+      ],
+      "ast_sha256": "87b298f54baf63888c5b37a02f1c2f6c60bb40f52362292b6eabf1170e90f9b2",
+      "source_sha256": "dc328b8273f75eacb388ccff3a95007e471845876e368c9ddec88df5f09e83c8",
+      "exact_source_preserved": true
+    },
+    {
+      "cell0": 1,
+      "name": "fit_xgb",
+      "source_lines": [
+        429,
+        435
+      ],
+      "destination_lines": [
+        400,
+        406
+      ],
+      "ast_sha256": "e592e75d2431f71ed1b181a40e237e720bdb34e8515a7ba51fb5654cbf7dd7ad",
+      "source_sha256": "1a5d2e11a7219731ea8217d18b62779e97fcee67acb44319500e050e9b534d1e",
+      "exact_source_preserved": true
+    },
+    {
+      "cell0": 1,
+      "name": "fit_lgbm",
+      "source_lines": [
+        438,
+        443
+      ],
+      "destination_lines": [
+        408,
+        413
+      ],
+      "ast_sha256": "a5b034832a709a7011cd10d71d12947e9f7c98c17b4eb44c3a906e3307f93ed0",
+      "source_sha256": "f6a3cb243342fd2eb4e73f506a744c15bf761749d55e87f8c90fb713f820b871",
+      "exact_source_preserved": true
+    },
+    {
+      "cell0": 1,
+      "name": "fit_lr",
+      "source_lines": [
+        446,
+        449
+      ],
+      "destination_lines": [
+        415,
+        418
+      ],
+      "ast_sha256": "ec3d7f8490efd552f68ecd34f570c1e4b94eaa07449cb4c895cc20970c858a13",
+      "source_sha256": "044e3d5cdbe6b2de5134b6df391c99ae5d20d13fb1fa4ef89387b79870e8cb9e",
+      "exact_source_preserved": true
+    },
+    {
+      "cell0": 1,
+      "name": "fit_rf",
+      "source_lines": [
+        452,
+        456
+      ],
+      "destination_lines": [
+        420,
+        424
+      ],
+      "ast_sha256": "be8297335ab2b7accf9761b1ad3c45603394c02e926911761ef2ef992a7bd1d2",
+      "source_sha256": "cecb9e0df861f6c7c8b993469bbc6fd25eec7cd7ab8ce7ad1f2aa5786c5f3266",
+      "exact_source_preserved": true
+    },
+    {
+      "cell0": 1,
+      "name": "fit_et",
+      "source_lines": [
+        459,
+        462
+      ],
+      "destination_lines": [
+        426,
+        429
+      ],
+      "ast_sha256": "06ea92b0381e31b754e7d31f4b309577eb38dabf17c3229117ee5936c0b914ce",
+      "source_sha256": "6ca9d1a728b35debf6ec9ea004eb9d29f37b0db06742d8070d340ae3d65131d6",
+      "exact_source_preserved": true
+    },
+    {
+      "cell0": 1,
+      "name": "fit_cb",
+      "source_lines": [
+        465,
+        471
+      ],
+      "destination_lines": [
+        431,
+        437
+      ],
+      "ast_sha256": "3eb6df02049b73c0734ce282fa10eb33c2a599ace14e3a651b070e7ca5d74c7b",
+      "source_sha256": "74f4ceb283d381217ce362f019fe6fa81bf9386b10e63ca58e96fa11c457f904",
+      "exact_source_preserved": true
+    },
+    {
+      "cell0": 1,
+      "name": "fit_gb",
+      "source_lines": [
+        474,
+        477
+      ],
+      "destination_lines": [
+        439,
+        442
+      ],
+      "ast_sha256": "f551ac775e0f75e50bef6adda2c166ee37f381232f1374dada212185acb101b9",
+      "source_sha256": "69c319cebebaf875397aa0404382bac81ea88de908fefcf4f3c7b59d4d24191c",
+      "exact_source_preserved": true
+    },
+    {
+      "cell0": 1,
+      "name": "_adam",
+      "source_lines": [
+        494,
+        495
+      ],
+      "destination_lines": [
+        457,
+        458
+      ],
+      "ast_sha256": "eba5b910ece33cea35b72ac64ad4be5b1a88408ad9df3527e2eb4e4cd794187c",
+      "source_sha256": "454ea06a1411392988d753f580fd2ee026d7a3ee77f5317a6d109f580d786bef",
+      "exact_source_preserved": true
+    },
+    {
+      "cell0": 1,
+      "name": "fit_mlp",
+      "source_lines": [
+        546,
+        549
+      ],
+      "destination_lines": [
+        507,
+        510
+      ],
+      "ast_sha256": "5cbb6815f715a4ff2e9ac8673409f897e48a8c8c6b4d57fb94e2922c9c34eb69",
+      "source_sha256": "492ab5da43a3aff19e562a08deb6d04ea0824e251e046cf4668e1e209f977f35",
+      "exact_source_preserved": true
+    },
+    {
+      "cell0": 1,
+      "name": "fit_lda",
+      "source_lines": [
+        552,
+        554
+      ],
+      "destination_lines": [
+        512,
+        514
+      ],
+      "ast_sha256": "7bda23438c9078ce1da9e4abea3e4ed781fedcd208345c4d4d82f0d875da3eec",
+      "source_sha256": "d335d15943bcfd850f99b3e363e1bb497d0120c7389dd90cef7d7774cc51d16b",
+      "exact_source_preserved": true
+    },
+    {
+      "cell0": 1,
+      "name": "fit_ann",
+      "source_lines": [
+        557,
+        561
+      ],
+      "destination_lines": [
+        516,
+        520
+      ],
+      "ast_sha256": "3a26b2cf3c2f131455a05e76c72c49222b7a8217487a1d0f196eeadb042abce8",
+      "source_sha256": "a2dcd028ba7cf2bf1ba7e1e1610addb7b753696769e29408e0475366cbd0f089",
+      "exact_source_preserved": true
+    },
+    {
+      "cell0": 1,
+      "name": "fit_all",
+      "source_lines": [
+        569,
+        570
+      ],
+      "destination_lines": [
+        527,
+        528
+      ],
+      "ast_sha256": "976adc9a2e8ca2f0b8b9b500e0d69d6c123837b58ce1c0a376f929691358e9e4",
+      "source_sha256": "b1c8fb1b034db25dc60465ed36e622b426bdf248b9c71dfdda8731a0e265545c",
+      "exact_source_preserved": true
+    },
+    {
+      "cell0": 1,
+      "name": "oof_nested",
+      "source_lines": [
+        573,
+        581
+      ],
+      "destination_lines": [
+        530,
+        538
+      ],
+      "ast_sha256": "77d48a7fe7ef07d25f4cbcba7d4724411a22ad4a8ab67b4da3bfdc22a18c8101",
+      "source_sha256": "6b6a1f912d8472e7914fc70149fb771fefb6a1098e4d0ef8d6bd27f13ccd5038",
+      "exact_source_preserved": true
+    },
+    {
+      "cell0": 1,
+      "name": "oof_fixed",
+      "source_lines": [
+        584,
+        591
+      ],
+      "destination_lines": [
+        540,
+        547
+      ],
+      "ast_sha256": "4f307111753537c6b200df6950d2553a8ed4a8d8a44f5e6c4933280ef6d24d75",
+      "source_sha256": "0ea79585e34518af5e8fabc301f0d52cc2537d4eb1da66e58cb74048c2235f57",
+      "exact_source_preserved": true
+    },
+    {
+      "cell0": 1,
+      "name": "inner_select_k",
+      "source_lines": [
+        595,
+        606
+      ],
+      "destination_lines": [
+        549,
+        560
+      ],
+      "ast_sha256": "925b7856a9bf4b997c8d104b9e0a935ff745c2406997873134db2b06f1fded5c",
+      "source_sha256": "fff27a5206ca3577e1fbf116e11d6c9b751f4d93111d01cec0f19db46a04d5c9",
+      "exact_source_preserved": true
+    },
+    {
+      "cell0": 1,
+      "name": "nested_k_cv",
+      "source_lines": [
+        609,
+        643
+      ],
+      "destination_lines": [
+        562,
+        596
+      ],
+      "ast_sha256": "2d8ca1a095ced4f44090bfda86c13c618cbe9f644890cea9682bd09b1dcbdda0",
+      "source_sha256": "ff9b1e351f693f985e3f4838a055cbf01fba7bd59e43fe8d44f25b0836ec0d37",
+      "exact_source_preserved": true
+    },
+    {
+      "cell0": 1,
+      "name": "repeated_nested_cv",
+      "source_lines": [
+        646,
+        671
+      ],
+      "destination_lines": [
+        598,
+        623
+      ],
+      "ast_sha256": "1ae9eddb3eb24998df756ce19fe85a5b5a5058ea3d6f7c81bf03d2df66a70751",
+      "source_sha256": "a0806a25be75cab48787c999b0da45ede5802fdc1afc9c88a0ed362eff89e36b",
+      "exact_source_preserved": true
+    },
+    {
+      "cell0": 1,
+      "name": "bootstrap_auc_ci",
+      "source_lines": [
+        677,
+        685
+      ],
+      "destination_lines": [
+        625,
+        633
+      ],
+      "ast_sha256": "e12e6eddf4e26a35cd45f4afb91c7f58d9d513f966b2a035e7eab89b7449e8e2",
+      "source_sha256": "7183c01f7e05836b45676c36915fd7819b85a4a9c63764ff44dc7b70eddcacb5",
+      "exact_source_preserved": true
+    },
+    {
+      "cell0": 1,
+      "name": "bootstrap_metric_ci",
+      "source_lines": [
+        688,
+        699
+      ],
+      "destination_lines": [
+        635,
+        646
+      ],
+      "ast_sha256": "75fd60b89906b1f4ac54454122383ddeca310d6ed62c3255b726deba6eedd5f5",
+      "source_sha256": "ba7a7c8753a45e268d910479c014467c7e431e6311076afc67564f921cae39bd",
+      "exact_source_preserved": true
+    },
+    {
+      "cell0": 1,
+      "name": "wilson_ci",
+      "source_lines": [
+        702,
+        708
+      ],
+      "destination_lines": [
+        648,
+        654
+      ],
+      "ast_sha256": "6849878a1c880a4bf331a6c74e402fb973e7d8662817897224e16a2495c014e8",
+      "source_sha256": "3c1c48a6f1c35a1d5879d2f257e90c07690641830b0d13651c6572da7e24e10c",
+      "exact_source_preserved": true
+    },
+    {
+      "cell0": 1,
+      "name": "mcnemar_exact",
+      "source_lines": [
+        711,
+        715
+      ],
+      "destination_lines": [
+        656,
+        660
+      ],
+      "ast_sha256": "712057599816c688e043fce90d6615217b231265ffca08627e57f40917f68cc2",
+      "source_sha256": "b74d89458d8f1f161ce93aa4173619210a1e2b833398ab28aad9e78af1737677",
+      "exact_source_preserved": true
+    },
+    {
+      "cell0": 1,
+      "name": "delong_roc_test",
+      "source_lines": [
+        718,
+        735
+      ],
+      "destination_lines": [
+        662,
+        679
+      ],
+      "ast_sha256": "77691b05e42ea2ed2ed3803690b475083f11f714b7ca4588383eca25d8f9c044",
+      "source_sha256": "f9df675feadee60bcc6652e2023c83ea27359817d5ac58e38b2320a490794d31",
+      "exact_source_preserved": true
+    },
+    {
+      "cell0": 1,
+      "name": "feasible_rate",
+      "source_lines": [
+        738,
+        740
+      ],
+      "destination_lines": [
+        681,
+        683
+      ],
+      "ast_sha256": "487b4fa7b5f5d6464921277faaad7f403c1838ff1958f9225b462abcb52bdb87",
+      "source_sha256": "4b1dd194208b2c9edcd1e2856341fb05e6b3e6676283a220af2ade4f21dcbd2e",
+      "exact_source_preserved": true
+    },
+    {
+      "cell0": 1,
+      "name": "check_legacy",
+      "source_lines": [
+        743,
+        751
+      ],
+      "destination_lines": [
+        685,
+        693
+      ],
+      "ast_sha256": "e639dc9ad5c3ed7e0024430c7855c2a0499fa741eee619560071b5dd956dc094",
+      "source_sha256": "a3cc151052c36eb7fd8c71c3e015d620c547b97e77c2338e64f6efb1873741a3",
+      "exact_source_preserved": true
+    },
+    {
+      "cell0": 1,
+      "name": "_pos_signed",
+      "source_lines": [
+        760,
+        773
+      ],
+      "destination_lines": [
+        697,
+        710
+      ],
+      "ast_sha256": "8a27a7814c76c50776c5770ccafadca75fa07426c4b2488b7322bfe81a5e0b15",
+      "source_sha256": "85ac45a497f03de1f392bb35a6f4d49dac9c23625a34f2a682c47cfbdfbab5ab",
+      "exact_source_preserved": true
+    },
+    {
+      "cell0": 1,
+      "name": "_pos_shap",
+      "source_lines": [
+        776,
+        777
+      ],
+      "destination_lines": [
+        712,
+        713
+      ],
+      "ast_sha256": "cb889da30445e21c2a091823a26e1a66a38e67efbb831cf6340df036025f92d2",
+      "source_sha256": "b62dc7802340a39ed4cbfec10752e70d50746b2fc6bd1cac2872c757ebe2cf03",
+      "exact_source_preserved": true
+    },
+    {
+      "cell0": 1,
+      "name": "_raw_shap",
+      "source_lines": [
+        780,
+        793
+      ],
+      "destination_lines": [
+        715,
+        728
+      ],
+      "ast_sha256": "63bcf56917d043e4fbdf0f1b4b627330659a0300d4479826101fc780f8968cda",
+      "source_sha256": "e2071bfaf5ff8e87e3a4e661c187bacb1421d2af13ee8693b4bf3e20fffaeb04",
+      "exact_source_preserved": true
+    },
+    {
+      "cell0": 1,
+      "name": "shap_importance",
+      "source_lines": [
+        796,
+        798
+      ],
+      "destination_lines": [
+        730,
+        732
+      ],
+      "ast_sha256": "6fad9ad339bde378729f3ecffc76eb85fc36c9abe4c9dc692d00cd6d99d1454b",
+      "source_sha256": "0808a3d356bed4e6f0cdb3a7547283ed1823ffccf439d98c0c14f26068b5de83",
+      "exact_source_preserved": true
+    },
+    {
+      "cell0": 1,
+      "name": "cv_shap",
+      "source_lines": [
+        801,
+        812
+      ],
+      "destination_lines": [
+        734,
+        745
+      ],
+      "ast_sha256": "9604ca375b0b70079eac0e372c7965453b103b6723b72f45afb7d0179268dfbc",
+      "source_sha256": "0973aa9a9d2179941f8719243b96f81ba8130cfbb847345b80fe2acb82eb584f",
+      "exact_source_preserved": true
+    },
+    {
+      "cell0": 1,
+      "name": "shap_beeswarm",
+      "source_lines": [
+        815,
+        837
+      ],
+      "destination_lines": [
+        747,
+        769
+      ],
+      "ast_sha256": "3eceae1ed547f15f38cd49b8eef71f23e7df039cb0693db710900986cad8861c",
+      "source_sha256": "8c8328ce1c6b7286dabadf6c15ae4d5c03259f9fd6e13fb827c783b0d4df408d",
+      "exact_source_preserved": true
+    },
+    {
+      "cell0": 1,
+      "name": "norm_cols",
+      "source_lines": [
+        840,
+        845
+      ],
+      "destination_lines": [
+        771,
+        776
+      ],
+      "ast_sha256": "d3fef1da35ab294f6e2d56033c09df94d7d3cad2ec3c2d06af4faefb23db3333",
+      "source_sha256": "a1cf4ae4bb930392d5c5e1df9f213d9a695a7068f7ab83f9b5b15d17be8f407f",
+      "exact_source_preserved": true
+    },
+    {
+      "cell0": 1,
+      "name": "rank01",
+      "source_lines": [
+        848,
+        849
+      ],
+      "destination_lines": [
+        778,
+        779
+      ],
+      "ast_sha256": "e8d4eb9a13d725f8433817b8cae6ae833f09b86e04ebf872dfee941e5427c9f5",
+      "source_sha256": "ecd18d64a02c76169eb7599afd9ec3df471f191b7f48522148c263f52b744586",
+      "exact_source_preserved": true
+    },
+    {
+      "cell0": 1,
+      "name": "weight_by_auc",
+      "source_lines": [
+        852,
+        859
+      ],
+      "destination_lines": [
+        781,
+        788
+      ],
+      "ast_sha256": "c8436457c6be91f18d0f3c8559518cde11d233bc4855895849ded3c251b7fdb0",
+      "source_sha256": "2d7c021e20a01d441ffee1ae7f05f10695b78dc9ee2c9678df06f2023a4a0a85",
+      "exact_source_preserved": true
+    },
+    {
+      "cell0": 1,
+      "name": "plot_consensus_heatmap",
+      "source_lines": [
+        862,
+        874
+      ],
+      "destination_lines": [
+        790,
+        802
+      ],
+      "ast_sha256": "925b948064ef3b470a4d0815e6a61e822c52a1e2b2d1aa01e221563812040bd7",
+      "source_sha256": "771d2a05e18a54ccd6404e2f51ad705b7f69a7d1271bc1e03fab6cb844af31cf",
+      "exact_source_preserved": true
+    },
+    {
+      "cell0": 1,
+      "name": "plot_cm",
+      "source_lines": [
+        877,
+        886
+      ],
+      "destination_lines": [
+        804,
+        813
+      ],
+      "ast_sha256": "a1de119e45db35273779e980e83845cf1ea7f75614dc88bbc002ff651796b87d",
+      "source_sha256": "21e5347dc8f737234168af2575462d5a35a79c7350f1589f6d0ff58d5def4387",
+      "exact_source_preserved": true
+    },
+    {
+      "cell0": 1,
+      "name": "roc_pr_all",
+      "source_lines": [
+        889,
+        904
+      ],
+      "destination_lines": [
+        815,
+        830
+      ],
+      "ast_sha256": "f33288a1ee98b9b1e7aec568079f961f7fcd573dd7ff3b2eea695e99fa4d8d32",
+      "source_sha256": "b9099b93cf559405be5ea0a4bd23147eab30491d413ca45fbf6ef9bbcae59be7",
+      "exact_source_preserved": true
+    },
+    {
+      "cell0": 1,
+      "name": "latex_rows",
+      "source_lines": [
+        907,
+        909
+      ],
+      "destination_lines": [
+        832,
+        834
+      ],
+      "ast_sha256": "7bc8f2cacac2b7915643c069f86b0d7dcd7b602cf79c3ecc86b7a822a4cc063d",
+      "source_sha256": "28753b8ffad443830dd328b4a0eb124c71827102af3cc564f6ce3615c1098385",
+      "exact_source_preserved": true
+    },
+    {
+      "cell0": 1,
+      "name": "confusion_table",
+      "source_lines": [
+        912,
+        921
+      ],
+      "destination_lines": [
+        836,
+        845
+      ],
+      "ast_sha256": "17d15335be5717f50c466fe5a67b648239389cf0f0355fd6c7772896d613cd0b",
+      "source_sha256": "8ac78c84bd091c7ca9e4171a985a8bc1e7f098976c1992ce984585dcbaa4e3d4",
+      "exact_source_preserved": true
+    },
+    {
+      "cell0": 1,
+      "name": "fit_logit_with_fallback",
+      "source_lines": [
+        927,
+        962
+      ],
+      "destination_lines": [
+        847,
+        882
+      ],
+      "ast_sha256": "1cb951b0ef1c3e5f5edd3ebd37e67e80ba04ec485de01d7805ade9f80818a1f5",
+      "source_sha256": "bbd6543e2660594a3e4fa0ca06255efc7e860770e2248ffe58c4df5e2a1070ff",
+      "exact_source_preserved": true
+    },
+    {
+      "cell0": 1,
+      "name": "top15_analysis",
+      "source_lines": [
+        965,
+        1065
+      ],
+      "destination_lines": [
+        884,
+        984
+      ],
+      "ast_sha256": "751b2c14dbb3042123ffa93b9545f5f667d806955b733bd58766583512d31fc2",
+      "source_sha256": "450dbd655d5b539c03872c02bb886577487125297afbf614a4ceb97411a300aa",
+      "exact_source_preserved": true
+    },
+    {
+      "cell0": 1,
+      "name": "main",
+      "source_lines": [
+        1071,
+        1651
+      ],
+      "destination_lines": [
+        986,
+        1566
+      ],
+      "ast_sha256": "06c19a4462d0289a9766265aafbf15ccee9211a626beec69d768934b8a845f37",
+      "source_sha256": "b22873edd848c98eab1cd686229913b683df3267e9f2c2f8d71c0eb9d68c7430",
+      "exact_source_preserved": true
+    },
+    {
+      "cell0": 3,
+      "name": "_v4_clean_sample_id",
+      "source_lines": [
+        27,
+        29
+      ],
+      "destination_lines": [
+        1599,
+        1601
+      ],
+      "ast_sha256": "15d27f88da7effa086e387b59d21b052947ef69bc8975a804272ab13e5d04233",
+      "source_sha256": "cb078386bb27aecd0b032b5a0f4de903dd4a5888cc84b24f6aa103a2b805c888",
+      "exact_source_preserved": true
+    },
+    {
+      "cell0": 3,
+      "name": "_v4_sample_key",
+      "source_lines": [
+        32,
+        33
+      ],
+      "destination_lines": [
+        1603,
+        1604
+      ],
+      "ast_sha256": "456cc3e2e017d14df7eb0687a07e525170a638b8d9c5da4ddb70607d0c65f921",
+      "source_sha256": "f8c52d9a7e6bde3a3678ce9a7c445f9c47a22d6f7a82428880394fe31bc2c7a0",
+      "exact_source_preserved": true
+    },
+    {
+      "cell0": 3,
+      "name": "_v4_group_text",
+      "source_lines": [
+        36,
+        39
+      ],
+      "destination_lines": [
+        1606,
+        1609
+      ],
+      "ast_sha256": "9c97c48dd7ff8dd09a8456c2de19aa12e1cf6df2f06a2d233d7bf37f8ddb6580",
+      "source_sha256": "0816272929d34b5b4af5305e57e40241b25de8f52e9351c5f880516220846634",
+      "exact_source_preserved": true
+    },
+    {
+      "cell0": 3,
+      "name": "_v4_clinical_type",
+      "source_lines": [
+        42,
+        53
+      ],
+      "destination_lines": [
+        1611,
+        1622
+      ],
+      "ast_sha256": "c1de73637acd2e5d77331f4f4965a591bba4de5379f0358e9365c22d0afdb362",
+      "source_sha256": "7d4315b8837e3777746fb53b2e35cc6944bc65730f942a1b90ef70ced6a78608",
+      "exact_source_preserved": true
+    },
+    {
+      "cell0": 3,
+      "name": "_v4_geo_type",
+      "source_lines": [
+        56,
+        67
+      ],
+      "destination_lines": [
+        1624,
+        1635
+      ],
+      "ast_sha256": "4b1615f983f8e847d0c085a5678953bbb1991bd72c8d6c77354acd48d8c76b4a",
+      "source_sha256": "4c55502137f358288657dee76e26403853f4c0ffcab334828e5bb5bfdf8ad3c5",
+      "exact_source_preserved": true
+    },
+    {
+      "cell0": 3,
+      "name": "_v4_patient_stem",
+      "source_lines": [
+        70,
+        72
+      ],
+      "destination_lines": [
+        1637,
+        1639
+      ],
+      "ast_sha256": "3c5b7314b3621581e9dc08d98c40ef5b2bc118bafe225c0009e73abd907376c9",
+      "source_sha256": "c76fed09338e29e7ecb3720b46070a6c76003b9349f159c3ecbf89621b0045b7",
+      "exact_source_preserved": true
+    },
+    {
+      "cell0": 3,
+      "name": "_v4_source_path",
+      "source_lines": [
+        75,
+        91
+      ],
+      "destination_lines": [
+        1641,
+        1657
+      ],
+      "ast_sha256": "1646cab490bd72ef34b1920867c1ef5df0bc0da73e6ee9140069ec455c9e380c",
+      "source_sha256": "195dadaf953800f97a74b891a0ae37df91bcaeaba9a2a9edd8584035f3f9bc24",
+      "exact_source_preserved": true
+    },
+    {
+      "cell0": 3,
+      "name": "_v4_file_sha256",
+      "source_lines": [
+        94,
+        99
+      ],
+      "destination_lines": [
+        1659,
+        1664
+      ],
+      "ast_sha256": "834503fe34da51d7eb62eb405871e8b15091db1f18666ea52bb4d612783a5b62",
+      "source_sha256": "546fd704aaa39fe7eb236c6324ae55058da9d09013846589adaa752ef625a857",
+      "exact_source_preserved": true
+    },
+    {
+      "cell0": 3,
+      "name": "_v4_checked_integer_counts",
+      "source_lines": [
+        102,
+        112
+      ],
+      "destination_lines": [
+        1666,
+        1676
+      ],
+      "ast_sha256": "c6126d2408cae81af8d2ab3e3c2ab4d6e0a98e539e1ab11e8df7fb860230b1f0",
+      "source_sha256": "0a1fc20e2476c5ed571bdb7aed0fb1622805bac0f51d5d4f6245e6986e1e725d",
+      "exact_source_preserved": true
+    },
+    {
+      "cell0": 3,
+      "name": "_v4_read_existing_counts",
+      "source_lines": [
+        115,
+        120
+      ],
+      "destination_lines": [
+        1678,
+        1683
+      ],
+      "ast_sha256": "ea18971b8fa410d1ef7c151ecf65b56f645db55764743922cdc34c99f68cb170",
+      "source_sha256": "13c82982e554efbee11e7a495ea9a78cb27585dc8b649c6b8cff0a21c3af98e0",
+      "exact_source_preserved": true
+    },
+    {
+      "cell0": 3,
+      "name": "_v4_read_binary_labels",
+      "source_lines": [
+        123,
+        132
+      ],
+      "destination_lines": [
+        1685,
+        1694
+      ],
+      "ast_sha256": "bd09853ff9e458a88774a0929f745c7ab7187441564bff974c787f26c3b6cb60",
+      "source_sha256": "419bd0b79ae426b288810edc8dafc9b1f3a3ecb1ef02804de48c77d138344230",
+      "exact_source_preserved": true
+    },
+    {
+      "cell0": 3,
+      "name": "_v4_unique_keyed_table",
+      "source_lines": [
+        135,
+        147
+      ],
+      "destination_lines": [
+        1696,
+        1708
+      ],
+      "ast_sha256": "3e931d205a72c3ff42215fd7ea76fbb59ddf0cac139dba555ce9fd0861ac59ea",
+      "source_sha256": "1161ff9f688fffda8e061a666b6676006c7d31bdb32c04ec2e3a134f1fb4b91d",
+      "exact_source_preserved": true
+    },
+    {
+      "cell0": 3,
+      "name": "_v4_build_raw_manifest",
+      "source_lines": [
+        150,
+        218
+      ],
+      "destination_lines": [
+        1710,
+        1778
+      ],
+      "ast_sha256": "c5f54b97952043045594f5e9649f2933e04bb8595d14e3d3058c296d495cc093",
+      "source_sha256": "c42a952ce9af4dfe2d673ed0bb2ffcb83c85eddfb82c6d459e46f352ccbb0eeb",
+      "exact_source_preserved": true
+    },
+    {
+      "cell0": 3,
+      "name": "_v4_match_original_partition",
+      "source_lines": [
+        221,
+        262
+      ],
+      "destination_lines": [
+        1780,
+        1821
+      ],
+      "ast_sha256": "5d91d31d1b6b5e58cc2173219726c39c961e3c8c55dd7dd85177a1c9549f499d",
+      "source_sha256": "fee98995bb5ee1fa35acde72a2f2afb9306c2bd7046c56bfc2503afa59a3964c",
+      "exact_source_preserved": true
+    },
+    {
+      "cell0": 3,
+      "name": "load_revision_data",
+      "source_lines": [
+        265,
+        384
+      ],
+      "destination_lines": [
+        1823,
+        1942
+      ],
+      "ast_sha256": "70bccedbf1bf53cac554ac6af5f3dc3312994dc04bda445045002e05ca84c9fb",
+      "source_sha256": "b6828e8bf97f47cd8382ce152b8e797638721184f5d544343507b336be8a2fd4",
+      "exact_source_preserved": true
+    },
+    {
+      "cell0": 5,
+      "name": "_v4_cfg",
+      "source_lines": [
+        21,
+        23
+      ],
+      "destination_lines": [
+        1962,
+        1964
+      ],
+      "ast_sha256": "2c91f53da4c8c9eb5a69e0b3cf42d01bbcdbfaec118634a93973a008bb4517b2",
+      "source_sha256": "8c6ae4bcd98066c4d32fc986528bf2e5d8ebf3c02b80961801bfbd714cf3d4b0",
+      "exact_source_preserved": true
+    },
+    {
+      "cell0": 5,
+      "name": "_v4_jsonable",
+      "source_lines": [
+        26,
+        37
+      ],
+      "destination_lines": [
+        1966,
+        1977
+      ],
+      "ast_sha256": "92582455fb8f668b8ec77cea2e4c11ef370792ee7b122d8e54ec3b49de946208",
+      "source_sha256": "28d583074f3f88a6d902479f361b93202e56564cf8865034671c42764202666e",
+      "exact_source_preserved": true
+    },
+    {
+      "cell0": 5,
+      "name": "specificity_rule_name",
+      "source_lines": [
+        40,
+        42
+      ],
+      "destination_lines": [
+        1979,
+        1981
+      ],
+      "ast_sha256": "015bf92dd069f0e418758d1626e39209ff6b3b3e517de4733002df8ffb1fdbce",
+      "source_sha256": "422f8a11c983786b00025bf251a822c77127efc5cb3323b6b2c3d3804a3853a2",
+      "exact_source_preserved": true
+    },
+    {
+      "cell0": 5,
+      "name": "_threshold_candidates",
+      "source_lines": [
+        45,
+        53
+      ],
+      "destination_lines": [
+        1983,
+        1991
+      ],
+      "ast_sha256": "ed36b81f64d06d3775f32bbdbe808eb2028a973c645e23561a3c82f4bbafdcef",
+      "source_sha256": "60791efbc09bedd8f94c32f49042d6fe6d1d53c1fa09d4af8abc0f5ae2ef342d",
+      "exact_source_preserved": true
+    },
+    {
+      "cell0": 5,
+      "name": "_threshold_counts",
+      "source_lines": [
+        56,
+        63
+      ],
+      "destination_lines": [
+        1993,
+        2000
+      ],
+      "ast_sha256": "3a5affc5f15a824f3c81aa470bbb5fe6c34c870a889236878df279ea87d53bb0",
+      "source_sha256": "50916c2bcac84278f7c1a224c69d2823788c3ade81f93dbf7ccfc4e5820b8f86",
+      "exact_source_preserved": true
+    },
+    {
+      "cell0": 5,
+      "name": "_youden_threshold_v4",
+      "source_lines": [
+        66,
+        79
+      ],
+      "destination_lines": [
+        2002,
+        2015
+      ],
+      "ast_sha256": "dcc7f46a054ce466c816aa27ca7524fb1a486ba27c506d7ac4461181c7a6b682",
+      "source_sha256": "4d0a5d9e86ba65bf32bf0784d96615b7b4eea46587db1774e80bbfcbcb7abb82",
+      "exact_source_preserved": true
+    },
+    {
+      "cell0": 5,
+      "name": "_specificity_threshold_v4",
+      "source_lines": [
+        82,
+        100
+      ],
+      "destination_lines": [
+        2017,
+        2035
+      ],
+      "ast_sha256": "3768028f771a40582d6c531683472113ae02c4f831ef974236ea6a50cd48f02c",
+      "source_sha256": "56a8d59801bc32ffe61a4860f504e4c65ac4fb9f78646495470a5a1c76ac83a9",
+      "exact_source_preserved": true
+    },
+    {
+      "cell0": 5,
+      "name": "threshold_rules",
+      "source_lines": [
+        102,
+        111
+      ],
+      "destination_lines": [
+        2037,
+        2046
+      ],
+      "ast_sha256": "ac409fcd51d8629613a3199405580492f6d1ac4ab8f9c79abfbeae159a8defbd",
+      "source_sha256": "c78da322362dec4f1db97b6219d480c82b8bbc1671d19c637bf8e767c9b91b19",
+      "exact_source_preserved": true
+    },
+    {
+      "cell0": 5,
+      "name": "v4_rng_scope",
+      "source_lines": [
+        115,
+        145
+      ],
+      "destination_lines": [
+        2049,
+        2079
+      ],
+      "ast_sha256": "60607ccce5897d965aadc34fb39e433a1b22f28b9e4368d7cec889c7e2abe9b6",
+      "source_sha256": "c12c749fc633e94926a46b2527ad2c36e81a516bcc307f27c85e7e253bda4122",
+      "exact_source_preserved": true
+    },
+    {
+      "cell0": 5,
+      "name": "_v4_data_fingerprint",
+      "source_lines": [
+        148,
+        155
+      ],
+      "destination_lines": [
+        2081,
+        2088
+      ],
+      "ast_sha256": "617199e1ce3c2fdc95a2ee9055272e2e19bc80f95dadd9f4d3016132a3d476ed",
+      "source_sha256": "3138f805387603a5cffab66213e8c0f86c356f899c51a471ee82a87cdd5b4f6d",
+      "exact_source_preserved": true
+    },
+    {
+      "cell0": 5,
+      "name": "_v4_versions",
+      "source_lines": [
+        158,
+        164
+      ],
+      "destination_lines": [
+        2090,
+        2096
+      ],
+      "ast_sha256": "1487eebf3af34078c48210b7e2d9aa8d834b8685b10c5d3d1b8df236168ac1ef",
+      "source_sha256": "254778ea86782bcf6b4d921b9810dd128903b8aa648bda9c1b5a48cf849717d8",
+      "exact_source_preserved": true
+    },
+    {
+      "cell0": 5,
+      "name": "_v4_cache_key",
+      "source_lines": [
+        167,
+        183
+      ],
+      "destination_lines": [
+        2098,
+        2114
+      ],
+      "ast_sha256": "efb727ae587d1614368c367bf9fb2ac2d4610b622e0656b581ddd7a3e3e9c40f",
+      "source_sha256": "5f8dfc2f1751bedee8ae542d9a79b3f7f2bc030d6eb372beb285453db310f383",
+      "exact_source_preserved": true
+    },
+    {
+      "cell0": 5,
+      "name": "_v4_fit_seed",
+      "source_lines": [
+        186,
+        190
+      ],
+      "destination_lines": [
+        2116,
+        2120
+      ],
+      "ast_sha256": "424567a57514a814c1a1fdfdf23bb580827431a6d5358d271e5e60403f3c8cef",
+      "source_sha256": "f887d40b3fc885f5f7f1674d7d0e6732b629e4bfaea2cadd8a38ecb3ae017bf0",
+      "exact_source_preserved": true
+    },
+    {
+      "cell0": 5,
+      "name": "build_inner_splits",
+      "source_lines": [
+        193,
+        216
+      ],
+      "destination_lines": [
+        2122,
+        2145
+      ],
+      "ast_sha256": "d91f9f5132efb6257faa76f7a07a44ba8772ef3ee9ce236e4d411a1c8d0e9ba4",
+      "source_sha256": "a0c3438e43321c603114f7e00f0f537130794e9e33d2cf9da18ea09286b89c7a",
+      "exact_source_preserved": true
+    },
+    {
+      "cell0": 5,
+      "name": "_inner_select_k_v4",
+      "source_lines": [
+        219,
+        234
+      ],
+      "destination_lines": [
+        2147,
+        2162
+      ],
+      "ast_sha256": "755557a30c31503d4a6b043b3884d4502a426a46be2d67097d34f701b0bd7c2e",
+      "source_sha256": "b17cdb56c65adfebefe428e1002019a34f0a55e91f99dd985b011a2542791f7e",
+      "exact_source_preserved": true
+    },
+    {
+      "cell0": 5,
+      "name": "inner_thresholds",
+      "source_lines": [
+        237,
+        268
+      ],
+      "destination_lines": [
+        2164,
+        2195
+      ],
+      "ast_sha256": "ae445db82b6d95bf881beeef615f9e3bee1ccb86d338388fd43675e5b3ddd532",
+      "source_sha256": "c9f43617d9b249bb92b56cd5cdf1e5118823a618d64d140b300ced844695f556",
+      "exact_source_preserved": true
+    },
+    {
+      "cell0": 5,
+      "name": "_v4_threshold_vector",
+      "source_lines": [
+        271,
+        275
+      ],
+      "destination_lines": [
+        2197,
+        2201
+      ],
+      "ast_sha256": "7a96c5610b9b9928d15f44eee6e1276aff5dd9c69eafef08f224b722a519dd58",
+      "source_sha256": "0c1e5bba1846052007991c9a3bba0b85a99e777599a3c2c010e756798d28d2ae",
+      "exact_source_preserved": true
+    },
+    {
+      "cell0": 5,
+      "name": "threshold_vectors_from_audit",
+      "source_lines": [
+        278,
+        299
+      ],
+      "destination_lines": [
+        2203,
+        2224
+      ],
+      "ast_sha256": "e02c118570f3f3a515a16993ddce395ca2a190a527a82dfd02ae8388884f3a9d",
+      "source_sha256": "550085cb4372beee22d3678973b2551f6b8f052cddeccc59732922cf0f2b118b",
+      "exact_source_preserved": true
+    },
+    {
+      "cell0": 5,
+      "name": "nested_k_cv",
+      "source_lines": [
+        302,
+        369
+      ],
+      "destination_lines": [
+        2226,
+        2293
+      ],
+      "ast_sha256": "bd74e24393b0a51e41b6e36965a11dd545942f497ead76be621b77092ca65cd1",
+      "source_sha256": "c9ba51025454155ab059336b5dd0ddce158d383653ba965c284b563baa3b1b5f",
+      "exact_source_preserved": true
+    },
+    {
+      "cell0": 5,
+      "name": "repeated_nested_cv",
+      "source_lines": [
+        372,
+        397
+      ],
+      "destination_lines": [
+        2295,
+        2320
+      ],
+      "ast_sha256": "722a4aef7ef28643246fc94c4197d405f9800cb45f148bed04fb725932217bc8",
+      "source_sha256": "b4829ce08c1f54373bbbc288648a6c26b63050712cad6961dfd48242c88d5dfd",
+      "exact_source_preserved": true
+    },
+    {
+      "cell0": 7,
+      "name": "_cfg",
+      "source_lines": [
+        10,
+        11
+      ],
+      "destination_lines": [
+        2334,
+        2335
+      ],
+      "ast_sha256": "4c0d48b944c4daa6583edaf17f306a452ff4a135fea5d568cf0f1a429815a2dd",
+      "source_sha256": "f350a82c82332e9c2710424186bff1b15419eb62016861f2fba966af74d09cee",
+      "exact_source_preserved": true
+    },
+    {
+      "cell0": 7,
+      "name": "_csv",
+      "source_lines": [
+        14,
+        17
+      ],
+      "destination_lines": [
+        2337,
+        2340
+      ],
+      "ast_sha256": "b6c097b1dd6e0dd4636f73c6bb3175222ce6138467cc3177d4183e0dcc9d5ca8",
+      "source_sha256": "16d545dc7e32aaa7cf8cee3a8be82694e108f17bc36d79e7ad9969481b863447",
+      "exact_source_preserved": true
+    },
+    {
+      "cell0": 7,
+      "name": "_thr",
+      "source_lines": [
+        20,
+        43
+      ],
+      "destination_lines": [
+        2342,
+        2365
+      ],
+      "ast_sha256": "786bbd3e9f17c0ad64ab864402e55d9c420ee636fad48ac199f721101552c029",
+      "source_sha256": "0bab681a1b0791b620481c8744617ffbc50b1614b814e13b7162697c46e08705",
+      "exact_source_preserved": true
+    },
+    {
+      "cell0": 7,
+      "name": "_vote",
+      "source_lines": [
+        46,
+        49
+      ],
+      "destination_lines": [
+        2367,
+        2370
+      ],
+      "ast_sha256": "981356b63c93b46b830b779ec7550816a1369d4fd84831fbe710ff44e324c0db",
+      "source_sha256": "ab14c4c56875491750fb4c426234f62f69fdd0e9f115930529870f185316f717",
+      "exact_source_preserved": true
+    },
+    {
+      "cell0": 7,
+      "name": "_probs",
+      "source_lines": [
+        52,
+        53
+      ],
+      "destination_lines": [
+        2372,
+        2373
+      ],
+      "ast_sha256": "d86c4218ffc2036e1e4376c2358bce69c95174513a75bd4d3d4570d885908fa3",
+      "source_sha256": "028eb4e612923b714af33f863ad2a323e03317d8e6e4300552a8ee9137b6a877",
+      "exact_source_preserved": true
+    },
+    {
+      "cell0": 7,
+      "name": "_exact",
+      "source_lines": [
+        56,
+        62
+      ],
+      "destination_lines": [
+        2375,
+        2381
+      ],
+      "ast_sha256": "d529c81ce919b67feba6a82c69fb0efb93a460a75de156586257d8d878008664",
+      "source_sha256": "4a6ec3a55d9e1e634adbcb90b12688a8e005353d7b7d9da68ffaf4918d81a69e",
+      "exact_source_preserved": true
+    },
+    {
+      "cell0": 7,
+      "name": "_rates",
+      "source_lines": [
+        65,
+        81
+      ],
+      "destination_lines": [
+        2383,
+        2399
+      ],
+      "ast_sha256": "eb42e8cf4e976376ef19fb5eac5ea5b3e07ea214abfbebe906908b500999824a",
+      "source_sha256": "a94afd0768242c4d2684c2449f8fa2019a3b9ee2d04d171556f0a174d56151c1",
+      "exact_source_preserved": true
+    },
+    {
+      "cell0": 7,
+      "name": "paired_auc_difference_ci",
+      "source_lines": [
+        84,
+        99
+      ],
+      "destination_lines": [
+        2401,
+        2416
+      ],
+      "ast_sha256": "4d63a06a3ad30d5a33624fefb7d63d2e9fe6f2e32a41bca20293e46e9f09ec8a",
+      "source_sha256": "2ebf67bd56eaf040b6d5308fce99bda65c749e35e7032b0b3e30814879347d8e",
+      "exact_source_preserved": true
+    },
+    {
+      "cell0": 7,
+      "name": "_fingerprint",
+      "source_lines": [
+        102,
+        108
+      ],
+      "destination_lines": [
+        2418,
+        2424
+      ],
+      "ast_sha256": "ed6f05194ba2731aba2bdc522f0fdea13cf4dee8f6be1c861f784b4246dba1f1",
+      "source_sha256": "022faabddaba9c8cdbc9dbce9c4a8d26cab14f05b436ed3e22a1b93ef42a930a",
+      "exact_source_preserved": true
+    },
+    {
+      "cell0": 7,
+      "name": "_oof",
+      "source_lines": [
+        111,
+        119
+      ],
+      "destination_lines": [
+        2426,
+        2434
+      ],
+      "ast_sha256": "80af565115fa775c559ece287b6eed76955bb997a21d37eea026692944cbef95",
+      "source_sha256": "368e799617a3f2e27c7874bbd8586d90bf76b8fb8eb521ac2ef3e129b27146d8",
+      "exact_source_preserved": true
+    },
+    {
+      "cell0": 7,
+      "name": "_all_oof",
+      "source_lines": [
+        122,
+        129
+      ],
+      "destination_lines": [
+        2436,
+        2443
+      ],
+      "ast_sha256": "9356c03c8108f1e704eaeba574cd698781bb5dc604a96db3550f61945cb08f15",
+      "source_sha256": "5683f11818b38763c39016faf1100d3ad9ff97d9ace40f4fba2cee3e2d74365b",
+      "exact_source_preserved": true
+    },
+    {
+      "cell0": 7,
+      "name": "_metrics",
+      "source_lines": [
+        132,
+        142
+      ],
+      "destination_lines": [
+        2445,
+        2455
+      ],
+      "ast_sha256": "9ed19f9d083db07ab56445834539ecf712bf77f81b5e8ef8d624d755b17c578e",
+      "source_sha256": "f968ec9d6f3f11beb7011f84c41b47c8a06ed2369d49945c8094d8dbb127ba74",
+      "exact_source_preserved": true
+    },
+    {
+      "cell0": 7,
+      "name": "evaluate_revision_partition",
+      "source_lines": [
+        145,
+        208
+      ],
+      "destination_lines": [
+        2457,
+        2520
+      ],
+      "ast_sha256": "b4663b81941749559a3d7ee4971b9a1d2e9da946e8dc5cf37e6e3955a7171350",
+      "source_sha256": "0c7c7e352818573d26d4ad3c0989c9638d4391ba6f0b6ffe72917e29a4bb1e2d",
+      "exact_source_preserved": true
+    },
+    {
+      "cell0": 7,
+      "name": "_site_key",
+      "source_lines": [
+        211,
+        214
+      ],
+      "destination_lines": [
+        2522,
+        2525
+      ],
+      "ast_sha256": "f46a461ed3d2d4bda5addb190bfbcf28465abf4e00486011d2d9f01a3ff96981",
+      "source_sha256": "d1cada025342a357409077d113d07821f8e176effda637bab8427fa3464f3469",
+      "exact_source_preserved": true
+    },
+    {
+      "cell0": 7,
+      "name": "run_site_holdout",
+      "source_lines": [
+        217,
+        246
+      ],
+      "destination_lines": [
+        2527,
+        2556
+      ],
+      "ast_sha256": "a9de6e50eb2be70549c77063e7eb0f8c7a0880036b0647421db0b914f90e3c3c",
+      "source_sha256": "8ac62ce444d4767e66e3db0ac4682f78f608f1bb1f527ed2081bdda8f835249a",
+      "exact_source_preserved": true
+    },
+    {
+      "cell0": 7,
+      "name": "_raw_model",
+      "source_lines": [
+        249,
+        261
+      ],
+      "destination_lines": [
+        2558,
+        2570
+      ],
+      "ast_sha256": "803e7f599bf7a1af1a14aa225baafcd09b69c13902810e87622eba0462b6d87c",
+      "source_sha256": "85895bf5f7bf29535b5e517b35cf9a382b4b2789a2086cdd9d23351aeadbe684",
+      "exact_source_preserved": true
+    },
+    {
+      "cell0": 7,
+      "name": "_stage_band",
+      "source_lines": [
+        264,
+        276
+      ],
+      "destination_lines": [
+        2572,
+        2584
+      ],
+      "ast_sha256": "e902bd34c2a2607216dbca8cf65753ce0171dacadf487daebbfb0e83d24dd13f",
+      "source_sha256": "7b81ca30bdbb443e77d4a077a6262bbfc64510adc695e1e6f159a7a64b21ddeb",
+      "exact_source_preserved": true
+    },
+    {
+      "cell0": 7,
+      "name": "run_clinical_validation",
+      "source_lines": [
+        279,
+        381
+      ],
+      "destination_lines": [
+        2586,
+        2688
+      ],
+      "ast_sha256": "a535baba2ad14fae2de93d92506ba969170fd6eb7cabb2a58ced6c1d3217e2e3",
+      "source_sha256": "a65c9c097468f51d99718e543c9482eaf6292604262a6fb405c746ff2b23146f",
+      "exact_source_preserved": true
+    },
+    {
+      "cell0": 7,
+      "name": "revision_claims_check",
+      "source_lines": [
+        383,
+        397
+      ],
+      "destination_lines": [
+        2690,
+        2704
+      ],
+      "ast_sha256": "49cebc0b422362125941d92ea3e25adb609c5c20694274652fcf46a94a1dbc9e",
+      "source_sha256": "51044431b073e49216ed26449dfab0541aeb760556efaa43c2d8b82c993bde45",
+      "exact_source_preserved": true
+    },
+    {
+      "cell0": 29,
+      "name": "run_symptomatic_clinical333_v4",
+      "source_lines": [
+        9,
+        503
+      ],
+      "destination_lines": [
+        2718,
+        3212
+      ],
+      "ast_sha256": "3f39fcf72d25b06cf6ea269c02dc10c6b883c8b15cfd90413e1643df97cbaf79",
+      "source_sha256": "d310b97a7c89cb21db4c5cecaa590baf9589b25cc7a0e0c28439e3b0fbc40e70",
+      "exact_source_preserved": true
+    }
+  ],
+  "preserved_classes": [
+    {
+      "name": "_MLP",
+      "ast_sha256": "ccf6c5e224c75e09d5e4d42ae9dad1d8abc608ab696dbb510247cc92c95d2b42",
+      "exact_source_preserved": true
+    },
+    {
+      "name": "MLPWrapper",
+      "ast_sha256": "e9d5b239df47d9a928301aa95b1c0f75fd4e1ea25caff9b52ed09863a94a3e1d",
+      "exact_source_preserved": true
+    }
+  ],
+  "retained_source_nodes": [
+    {
+      "cell0": 1,
+      "node": "Import",
+      "name": null,
+      "lines": [
+        26,
+        26
+      ]
+    },
+    {
+      "cell0": 1,
+      "node": "Import",
+      "name": null,
+      "lines": [
+        46,
+        46
+      ]
+    },
+    {
+      "cell0": 1,
+      "node": "Import",
+      "name": null,
+      "lines": [
+        47,
+        47
+      ]
+    },
+    {
+      "cell0": 1,
+      "node": "Import",
+      "name": null,
+      "lines": [
+        48,
+        48
+      ]
+    },
+    {
+      "cell0": 1,
+      "node": "Import",
+      "name": null,
+      "lines": [
+        49,
+        49
+      ]
+    },
+    {
+      "cell0": 1,
+      "node": "Import",
+      "name": null,
+      "lines": [
+        50,
+        50
+      ]
+    },
+    {
+      "cell0": 1,
+      "node": "Import",
+      "name": null,
+      "lines": [
+        51,
+        51
+      ]
+    },
+    {
+      "cell0": 1,
+      "node": "Import",
+      "name": null,
+      "lines": [
+        52,
+        52
+      ]
+    },
+    {
+      "cell0": 1,
+      "node": "Import",
+      "name": null,
+      "lines": [
+        53,
+        53
+      ]
+    },
+    {
+      "cell0": 1,
+      "node": "ImportFrom",
+      "name": null,
+      "lines": [
+        54,
+        54
+      ]
+    },
+    {
+      "cell0": 1,
+      "node": "ImportFrom",
+      "name": null,
+      "lines": [
+        55,
+        55
+      ]
+    },
+    {
+      "cell0": 1,
+      "node": "Import",
+      "name": null,
+      "lines": [
+        57,
+        57
+      ]
+    },
+    {
+      "cell0": 1,
+      "node": "Import",
+      "name": null,
+      "lines": [
+        58,
+        58
+      ]
+    },
+    {
+      "cell0": 1,
+      "node": "Import",
+      "name": null,
+      "lines": [
+        59,
+        59
+      ]
+    },
+    {
+      "cell0": 1,
+      "node": "Import",
+      "name": null,
+      "lines": [
+        60,
+        60
+      ]
+    },
+    {
+      "cell0": 1,
+      "node": "Import",
+      "name": null,
+      "lines": [
+        61,
+        61
+      ]
+    },
+    {
+      "cell0": 1,
+      "node": "Import",
+      "name": null,
+      "lines": [
+        62,
+        62
+      ]
+    },
+    {
+      "cell0": 1,
+      "node": "Import",
+      "name": null,
+      "lines": [
+        63,
+        63
+      ]
+    },
+    {
+      "cell0": 1,
+      "node": "Import",
+      "name": null,
+      "lines": [
+        64,
+        64
+      ]
+    },
+    {
+      "cell0": 1,
+      "node": "Import",
+      "name": null,
+      "lines": [
+        65,
+        65
+      ]
+    },
+    {
+      "cell0": 1,
+      "node": "Import",
+      "name": null,
+      "lines": [
+        66,
+        66
+      ]
+    },
+    {
+      "cell0": 1,
+      "node": "ImportFrom",
+      "name": null,
+      "lines": [
+        67,
+        67
+      ]
+    },
+    {
+      "cell0": 1,
+      "node": "ImportFrom",
+      "name": null,
+      "lines": [
+        68,
+        68
+      ]
+    },
+    {
+      "cell0": 1,
+      "node": "ImportFrom",
+      "name": null,
+      "lines": [
+        69,
+        69
+      ]
+    },
+    {
+      "cell0": 1,
+      "node": "ImportFrom",
+      "name": null,
+      "lines": [
+        70,
+        70
+      ]
+    },
+    {
+      "cell0": 1,
+      "node": "ImportFrom",
+      "name": null,
+      "lines": [
+        71,
+        71
+      ]
+    },
+    {
+      "cell0": 1,
+      "node": "ImportFrom",
+      "name": null,
+      "lines": [
+        72,
+        72
+      ]
+    },
+    {
+      "cell0": 1,
+      "node": "ImportFrom",
+      "name": null,
+      "lines": [
+        73,
+        73
+      ]
+    },
+    {
+      "cell0": 1,
+      "node": "ImportFrom",
+      "name": null,
+      "lines": [
+        74,
+        74
+      ]
+    },
+    {
+      "cell0": 1,
+      "node": "ImportFrom",
+      "name": null,
+      "lines": [
+        75,
+        75
+      ]
+    },
+    {
+      "cell0": 1,
+      "node": "ImportFrom",
+      "name": null,
+      "lines": [
+        76,
+        76
+      ]
+    },
+    {
+      "cell0": 1,
+      "node": "ImportFrom",
+      "name": null,
+      "lines": [
+        77,
+        77
+      ]
+    },
+    {
+      "cell0": 1,
+      "node": "ImportFrom",
+      "name": null,
+      "lines": [
+        78,
+        79
+      ]
+    },
+    {
+      "cell0": 1,
+      "node": "ImportFrom",
+      "name": null,
+      "lines": [
+        80,
+        80
+      ]
+    },
+    {
+      "cell0": 1,
+      "node": "ImportFrom",
+      "name": null,
+      "lines": [
+        81,
+        81
+      ]
+    },
+    {
+      "cell0": 1,
+      "node": "ImportFrom",
+      "name": null,
+      "lines": [
+        82,
+        82
+      ]
+    },
+    {
+      "cell0": 1,
+      "node": "ImportFrom",
+      "name": null,
+      "lines": [
+        83,
+        83
+      ]
+    },
+    {
+      "cell0": 1,
+      "node": "ImportFrom",
+      "name": null,
+      "lines": [
+        84,
+        84
+      ]
+    },
+    {
+      "cell0": 1,
+      "node": "ImportFrom",
+      "name": null,
+      "lines": [
+        85,
+        85
+      ]
+    },
+    {
+      "cell0": 1,
+      "node": "ImportFrom",
+      "name": null,
+      "lines": [
+        86,
+        86
+      ]
+    },
+    {
+      "cell0": 1,
+      "node": "ImportFrom",
+      "name": null,
+      "lines": [
+        87,
+        87
+      ]
+    },
+    {
+      "cell0": 1,
+      "node": "ImportFrom",
+      "name": null,
+      "lines": [
+        88,
+        88
+      ]
+    },
+    {
+      "cell0": 1,
+      "node": "Try",
+      "name": null,
+      "lines": [
+        90,
+        94
+      ]
+    },
+    {
+      "cell0": 1,
+      "node": "ClassDef",
+      "name": "Config",
+      "lines": [
+        105,
+        194
+      ]
+    },
+    {
+      "cell0": 1,
+      "node": "Assign",
+      "name": null,
+      "lines": [
+        204,
+        204
+      ]
+    },
+    {
+      "cell0": 1,
+      "node": "Assign",
+      "name": null,
+      "lines": [
+        206,
+        208
+      ]
+    },
+    {
+      "cell0": 1,
+      "node": "Assign",
+      "name": null,
+      "lines": [
+        209,
+        209
+      ]
+    },
+    {
+      "cell0": 1,
+      "node": "Assign",
+      "name": null,
+      "lines": [
+        210,
+        210
+      ]
+    },
+    {
+      "cell0": 1,
+      "node": "Assign",
+      "name": null,
+      "lines": [
+        211,
+        211
+      ]
+    },
+    {
+      "cell0": 1,
+      "node": "Assign",
+      "name": null,
+      "lines": [
+        212,
+        212
+      ]
+    },
+    {
+      "cell0": 1,
+      "node": "Assign",
+      "name": null,
+      "lines": [
+        213,
+        213
+      ]
+    },
+    {
+      "cell0": 1,
+      "node": "Assign",
+      "name": null,
+      "lines": [
+        214,
+        214
+      ]
+    },
+    {
+      "cell0": 1,
+      "node": "Assign",
+      "name": null,
+      "lines": [
+        219,
+        219
+      ]
+    },
+    {
+      "cell0": 1,
+      "node": "FunctionDef",
+      "name": "seed_everything",
+      "lines": [
+        222,
+        225
+      ]
+    },
+    {
+      "cell0": 1,
+      "node": "FunctionDef",
+      "name": "print_versions",
+      "lines": [
+        228,
+        239
+      ]
+    },
+    {
+      "cell0": 1,
+      "node": "FunctionDef",
+      "name": "dump_hyperparameters",
+      "lines": [
+        242,
+        245
+      ]
+    },
+    {
+      "cell0": 1,
+      "node": "FunctionDef",
+      "name": "fit_norm",
+      "lines": [
+        251,
+        255
+      ]
+    },
+    {
+      "cell0": 1,
+      "node": "FunctionDef",
+      "name": "vst_closed_form",
+      "lines": [
+        258,
+        259
+      ]
+    },
+    {
+      "cell0": 1,
+      "node": "FunctionDef",
+      "name": "apply_vst",
+      "lines": [
+        262,
+        268
+      ]
+    },
+    {
+      "cell0": 1,
+      "node": "FunctionDef",
+      "name": "_trend_coeffs",
+      "lines": [
+        271,
+        283
+      ]
+    },
+    {
+      "cell0": 1,
+      "node": "FunctionDef",
+      "name": "run_deseq2",
+      "lines": [
+        286,
+        301
+      ]
+    },
+    {
+      "cell0": 1,
+      "node": "FunctionDef",
+      "name": "select_deg",
+      "lines": [
+        304,
+        310
+      ]
+    },
+    {
+      "cell0": 1,
+      "node": "FunctionDef",
+      "name": "build_representation",
+      "lines": [
+        313,
+        334
+      ]
+    },
+    {
+      "cell0": 1,
+      "node": "FunctionDef",
+      "name": "make_sig",
+      "lines": [
+        337,
+        338
+      ]
+    },
+    {
+      "cell0": 1,
+      "node": "FunctionDef",
+      "name": "get_preprocessing",
+      "lines": [
+        341,
+        362
+      ]
+    },
+    {
+      "cell0": 1,
+      "node": "FunctionDef",
+      "name": "soft_vote",
+      "lines": [
+        368,
+        370
+      ]
+    },
+    {
+      "cell0": 1,
+      "node": "FunctionDef",
+      "name": "youden_threshold",
+      "lines": [
+        373,
+        376
+      ]
+    },
+    {
+      "cell0": 1,
+      "node": "FunctionDef",
+      "name": "lofo_thresholds",
+      "lines": [
+        379,
+        386
+      ]
+    },
+    {
+      "cell0": 1,
+      "node": "FunctionDef",
+      "name": "metrics_at",
+      "lines": [
+        389,
+        404
+      ]
+    },
+    {
+      "cell0": 1,
+      "node": "FunctionDef",
+      "name": "_smote",
+      "lines": [
+        407,
+        410
+      ]
+    },
+    {
+      "cell0": 1,
+      "node": "FunctionDef",
+      "name": "_split",
+      "lines": [
+        413,
+        414
+      ]
+    },
+    {
+      "cell0": 1,
+      "node": "FunctionDef",
+      "name": "_smote_split",
+      "lines": [
+        417,
+        420
+      ]
+    },
+    {
+      "cell0": 1,
+      "node": "FunctionDef",
+      "name": "fit_svm",
+      "lines": [
+        423,
+        426
+      ]
+    },
+    {
+      "cell0": 1,
+      "node": "FunctionDef",
+      "name": "fit_xgb",
+      "lines": [
+        429,
+        435
+      ]
+    },
+    {
+      "cell0": 1,
+      "node": "FunctionDef",
+      "name": "fit_lgbm",
+      "lines": [
+        438,
+        443
+      ]
+    },
+    {
+      "cell0": 1,
+      "node": "FunctionDef",
+      "name": "fit_lr",
+      "lines": [
+        446,
+        449
+      ]
+    },
+    {
+      "cell0": 1,
+      "node": "FunctionDef",
+      "name": "fit_rf",
+      "lines": [
+        452,
+        456
+      ]
+    },
+    {
+      "cell0": 1,
+      "node": "FunctionDef",
+      "name": "fit_et",
+      "lines": [
+        459,
+        462
+      ]
+    },
+    {
+      "cell0": 1,
+      "node": "FunctionDef",
+      "name": "fit_cb",
+      "lines": [
+        465,
+        471
+      ]
+    },
+    {
+      "cell0": 1,
+      "node": "FunctionDef",
+      "name": "fit_gb",
+      "lines": [
+        474,
+        477
+      ]
+    },
+    {
+      "cell0": 1,
+      "node": "ClassDef",
+      "name": "_MLP",
+      "lines": [
+        480,
+        491
+      ]
+    },
+    {
+      "cell0": 1,
+      "node": "FunctionDef",
+      "name": "_adam",
+      "lines": [
+        494,
+        495
+      ]
+    },
+    {
+      "cell0": 1,
+      "node": "ClassDef",
+      "name": "MLPWrapper",
+      "lines": [
+        498,
+        543
+      ]
+    },
+    {
+      "cell0": 1,
+      "node": "FunctionDef",
+      "name": "fit_mlp",
+      "lines": [
+        546,
+        549
+      ]
+    },
+    {
+      "cell0": 1,
+      "node": "FunctionDef",
+      "name": "fit_lda",
+      "lines": [
+        552,
+        554
+      ]
+    },
+    {
+      "cell0": 1,
+      "node": "FunctionDef",
+      "name": "fit_ann",
+      "lines": [
+        557,
+        561
+      ]
+    },
+    {
+      "cell0": 1,
+      "node": "Assign",
+      "name": null,
+      "lines": [
+        564,
+        565
+      ]
+    },
+    {
+      "cell0": 1,
+      "node": "Assign",
+      "name": null,
+      "lines": [
+        566,
+        566
+      ]
+    },
+    {
+      "cell0": 1,
+      "node": "FunctionDef",
+      "name": "fit_all",
+      "lines": [
+        569,
+        570
+      ]
+    },
+    {
+      "cell0": 1,
+      "node": "FunctionDef",
+      "name": "oof_nested",
+      "lines": [
+        573,
+        581
+      ]
+    },
+    {
+      "cell0": 1,
+      "node": "FunctionDef",
+      "name": "oof_fixed",
+      "lines": [
+        584,
+        591
+      ]
+    },
+    {
+      "cell0": 1,
+      "node": "FunctionDef",
+      "name": "inner_select_k",
+      "lines": [
+        595,
+        606
+      ]
+    },
+    {
+      "cell0": 1,
+      "node": "FunctionDef",
+      "name": "nested_k_cv",
+      "lines": [
+        609,
+        643
+      ]
+    },
+    {
+      "cell0": 1,
+      "node": "FunctionDef",
+      "name": "repeated_nested_cv",
+      "lines": [
+        646,
+        671
+      ]
+    },
+    {
+      "cell0": 1,
+      "node": "FunctionDef",
+      "name": "bootstrap_auc_ci",
+      "lines": [
+        677,
+        685
+      ]
+    },
+    {
+      "cell0": 1,
+      "node": "FunctionDef",
+      "name": "bootstrap_metric_ci",
+      "lines": [
+        688,
+        699
+      ]
+    },
+    {
+      "cell0": 1,
+      "node": "FunctionDef",
+      "name": "wilson_ci",
+      "lines": [
+        702,
+        708
+      ]
+    },
+    {
+      "cell0": 1,
+      "node": "FunctionDef",
+      "name": "mcnemar_exact",
+      "lines": [
+        711,
+        715
+      ]
+    },
+    {
+      "cell0": 1,
+      "node": "FunctionDef",
+      "name": "delong_roc_test",
+      "lines": [
+        718,
+        735
+      ]
+    },
+    {
+      "cell0": 1,
+      "node": "FunctionDef",
+      "name": "feasible_rate",
+      "lines": [
+        738,
+        740
+      ]
+    },
+    {
+      "cell0": 1,
+      "node": "FunctionDef",
+      "name": "check_legacy",
+      "lines": [
+        743,
+        751
+      ]
+    },
+    {
+      "cell0": 1,
+      "node": "Assign",
+      "name": null,
+      "lines": [
+        757,
+        757
+      ]
+    },
+    {
+      "cell0": 1,
+      "node": "FunctionDef",
+      "name": "_pos_signed",
+      "lines": [
+        760,
+        773
+      ]
+    },
+    {
+      "cell0": 1,
+      "node": "FunctionDef",
+      "name": "_pos_shap",
+      "lines": [
+        776,
+        777
+      ]
+    },
+    {
+      "cell0": 1,
+      "node": "FunctionDef",
+      "name": "_raw_shap",
+      "lines": [
+        780,
+        793
+      ]
+    },
+    {
+      "cell0": 1,
+      "node": "FunctionDef",
+      "name": "shap_importance",
+      "lines": [
+        796,
+        798
+      ]
+    },
+    {
+      "cell0": 1,
+      "node": "FunctionDef",
+      "name": "cv_shap",
+      "lines": [
+        801,
+        812
+      ]
+    },
+    {
+      "cell0": 1,
+      "node": "FunctionDef",
+      "name": "shap_beeswarm",
+      "lines": [
+        815,
+        837
+      ]
+    },
+    {
+      "cell0": 1,
+      "node": "FunctionDef",
+      "name": "norm_cols",
+      "lines": [
+        840,
+        845
+      ]
+    },
+    {
+      "cell0": 1,
+      "node": "FunctionDef",
+      "name": "rank01",
+      "lines": [
+        848,
+        849
+      ]
+    },
+    {
+      "cell0": 1,
+      "node": "FunctionDef",
+      "name": "weight_by_auc",
+      "lines": [
+        852,
+        859
+      ]
+    },
+    {
+      "cell0": 1,
+      "node": "FunctionDef",
+      "name": "plot_consensus_heatmap",
+      "lines": [
+        862,
+        874
+      ]
+    },
+    {
+      "cell0": 1,
+      "node": "FunctionDef",
+      "name": "plot_cm",
+      "lines": [
+        877,
+        886
+      ]
+    },
+    {
+      "cell0": 1,
+      "node": "FunctionDef",
+      "name": "roc_pr_all",
+      "lines": [
+        889,
+        904
+      ]
+    },
+    {
+      "cell0": 1,
+      "node": "FunctionDef",
+      "name": "latex_rows",
+      "lines": [
+        907,
+        909
+      ]
+    },
+    {
+      "cell0": 1,
+      "node": "FunctionDef",
+      "name": "confusion_table",
+      "lines": [
+        912,
+        921
+      ]
+    },
+    {
+      "cell0": 1,
+      "node": "FunctionDef",
+      "name": "fit_logit_with_fallback",
+      "lines": [
+        927,
+        962
+      ]
+    },
+    {
+      "cell0": 1,
+      "node": "FunctionDef",
+      "name": "top15_analysis",
+      "lines": [
+        965,
+        1065
+      ]
+    },
+    {
+      "cell0": 1,
+      "node": "FunctionDef",
+      "name": "main",
+      "lines": [
+        1071,
+        1651
+      ]
+    },
+    {
+      "cell0": 3,
+      "node": "ImportFrom",
+      "name": null,
+      "lines": [
+        6,
+        6
+      ]
+    },
+    {
+      "cell0": 3,
+      "node": "Import",
+      "name": null,
+      "lines": [
+        7,
+        7
+      ]
+    },
+    {
+      "cell0": 3,
+      "node": "Import",
+      "name": null,
+      "lines": [
+        8,
+        8
+      ]
+    },
+    {
+      "cell0": 3,
+      "node": "Import",
+      "name": null,
+      "lines": [
+        9,
+        9
+      ]
+    },
+    {
+      "cell0": 3,
+      "node": "Import",
+      "name": null,
+      "lines": [
+        11,
+        11
+      ]
+    },
+    {
+      "cell0": 3,
+      "node": "Import",
+      "name": null,
+      "lines": [
+        12,
+        12
+      ]
+    },
+    {
+      "cell0": 3,
+      "node": "Assign",
+      "name": null,
+      "lines": [
+        15,
+        19
+      ]
+    },
+    {
+      "cell0": 3,
+      "node": "Assign",
+      "name": null,
+      "lines": [
+        20,
+        24
+      ]
+    },
+    {
+      "cell0": 3,
+      "node": "FunctionDef",
+      "name": "_v4_clean_sample_id",
+      "lines": [
+        27,
+        29
+      ]
+    },
+    {
+      "cell0": 3,
+      "node": "FunctionDef",
+      "name": "_v4_sample_key",
+      "lines": [
+        32,
+        33
+      ]
+    },
+    {
+      "cell0": 3,
+      "node": "FunctionDef",
+      "name": "_v4_group_text",
+      "lines": [
+        36,
+        39
+      ]
+    },
+    {
+      "cell0": 3,
+      "node": "FunctionDef",
+      "name": "_v4_clinical_type",
+      "lines": [
+        42,
+        53
+      ]
+    },
+    {
+      "cell0": 3,
+      "node": "FunctionDef",
+      "name": "_v4_geo_type",
+      "lines": [
+        56,
+        67
+      ]
+    },
+    {
+      "cell0": 3,
+      "node": "FunctionDef",
+      "name": "_v4_patient_stem",
+      "lines": [
+        70,
+        72
+      ]
+    },
+    {
+      "cell0": 3,
+      "node": "FunctionDef",
+      "name": "_v4_source_path",
+      "lines": [
+        75,
+        91
+      ]
+    },
+    {
+      "cell0": 3,
+      "node": "FunctionDef",
+      "name": "_v4_file_sha256",
+      "lines": [
+        94,
+        99
+      ]
+    },
+    {
+      "cell0": 3,
+      "node": "FunctionDef",
+      "name": "_v4_checked_integer_counts",
+      "lines": [
+        102,
+        112
+      ]
+    },
+    {
+      "cell0": 3,
+      "node": "FunctionDef",
+      "name": "_v4_read_existing_counts",
+      "lines": [
+        115,
+        120
+      ]
+    },
+    {
+      "cell0": 3,
+      "node": "FunctionDef",
+      "name": "_v4_read_binary_labels",
+      "lines": [
+        123,
+        132
+      ]
+    },
+    {
+      "cell0": 3,
+      "node": "FunctionDef",
+      "name": "_v4_unique_keyed_table",
+      "lines": [
+        135,
+        147
+      ]
+    },
+    {
+      "cell0": 3,
+      "node": "FunctionDef",
+      "name": "_v4_build_raw_manifest",
+      "lines": [
+        150,
+        218
+      ]
+    },
+    {
+      "cell0": 3,
+      "node": "FunctionDef",
+      "name": "_v4_match_original_partition",
+      "lines": [
+        221,
+        262
+      ]
+    },
+    {
+      "cell0": 3,
+      "node": "FunctionDef",
+      "name": "load_revision_data",
+      "lines": [
+        265,
+        384
+      ]
+    },
+    {
+      "cell0": 5,
+      "node": "Import",
+      "name": null,
+      "lines": [
+        11,
+        11
+      ]
+    },
+    {
+      "cell0": 5,
+      "node": "Import",
+      "name": null,
+      "lines": [
+        12,
+        12
+      ]
+    },
+    {
+      "cell0": 5,
+      "node": "Import",
+      "name": null,
+      "lines": [
+        13,
+        13
+      ]
+    },
+    {
+      "cell0": 5,
+      "node": "Import",
+      "name": null,
+      "lines": [
+        14,
+        14
+      ]
+    },
+    {
+      "cell0": 5,
+      "node": "Import",
+      "name": null,
+      "lines": [
+        15,
+        15
+      ]
+    },
+    {
+      "cell0": 5,
+      "node": "Import",
+      "name": null,
+      "lines": [
+        16,
+        16
+      ]
+    },
+    {
+      "cell0": 5,
+      "node": "Import",
+      "name": null,
+      "lines": [
+        17,
+        17
+      ]
+    },
+    {
+      "cell0": 5,
+      "node": "ImportFrom",
+      "name": null,
+      "lines": [
+        18,
+        18
+      ]
+    },
+    {
+      "cell0": 5,
+      "node": "FunctionDef",
+      "name": "_v4_cfg",
+      "lines": [
+        21,
+        23
+      ]
+    },
+    {
+      "cell0": 5,
+      "node": "FunctionDef",
+      "name": "_v4_jsonable",
+      "lines": [
+        26,
+        37
+      ]
+    },
+    {
+      "cell0": 5,
+      "node": "FunctionDef",
+      "name": "specificity_rule_name",
+      "lines": [
+        40,
+        42
+      ]
+    },
+    {
+      "cell0": 5,
+      "node": "FunctionDef",
+      "name": "_threshold_candidates",
+      "lines": [
+        45,
+        53
+      ]
+    },
+    {
+      "cell0": 5,
+      "node": "FunctionDef",
+      "name": "_threshold_counts",
+      "lines": [
+        56,
+        63
+      ]
+    },
+    {
+      "cell0": 5,
+      "node": "FunctionDef",
+      "name": "_youden_threshold_v4",
+      "lines": [
+        66,
+        79
+      ]
+    },
+    {
+      "cell0": 5,
+      "node": "FunctionDef",
+      "name": "_specificity_threshold_v4",
+      "lines": [
+        82,
+        100
+      ]
+    },
+    {
+      "cell0": 5,
+      "node": "FunctionDef",
+      "name": "threshold_rules",
+      "lines": [
+        102,
+        111
+      ]
+    },
+    {
+      "cell0": 5,
+      "node": "FunctionDef",
+      "name": "v4_rng_scope",
+      "lines": [
+        115,
+        145
+      ]
+    },
+    {
+      "cell0": 5,
+      "node": "FunctionDef",
+      "name": "_v4_data_fingerprint",
+      "lines": [
+        148,
+        155
+      ]
+    },
+    {
+      "cell0": 5,
+      "node": "FunctionDef",
+      "name": "_v4_versions",
+      "lines": [
+        158,
+        164
+      ]
+    },
+    {
+      "cell0": 5,
+      "node": "FunctionDef",
+      "name": "_v4_cache_key",
+      "lines": [
+        167,
+        183
+      ]
+    },
+    {
+      "cell0": 5,
+      "node": "FunctionDef",
+      "name": "_v4_fit_seed",
+      "lines": [
+        186,
+        190
+      ]
+    },
+    {
+      "cell0": 5,
+      "node": "FunctionDef",
+      "name": "build_inner_splits",
+      "lines": [
+        193,
+        216
+      ]
+    },
+    {
+      "cell0": 5,
+      "node": "FunctionDef",
+      "name": "_inner_select_k_v4",
+      "lines": [
+        219,
+        234
+      ]
+    },
+    {
+      "cell0": 5,
+      "node": "FunctionDef",
+      "name": "inner_thresholds",
+      "lines": [
+        237,
+        268
+      ]
+    },
+    {
+      "cell0": 5,
+      "node": "FunctionDef",
+      "name": "_v4_threshold_vector",
+      "lines": [
+        271,
+        275
+      ]
+    },
+    {
+      "cell0": 5,
+      "node": "FunctionDef",
+      "name": "threshold_vectors_from_audit",
+      "lines": [
+        278,
+        299
+      ]
+    },
+    {
+      "cell0": 5,
+      "node": "FunctionDef",
+      "name": "nested_k_cv",
+      "lines": [
+        302,
+        369
+      ]
+    },
+    {
+      "cell0": 5,
+      "node": "FunctionDef",
+      "name": "repeated_nested_cv",
+      "lines": [
+        372,
+        397
+      ]
+    },
+    {
+      "cell0": 7,
+      "node": "ImportFrom",
+      "name": null,
+      "lines": [
+        3,
+        3
+      ]
+    },
+    {
+      "cell0": 7,
+      "node": "Import",
+      "name": null,
+      "lines": [
+        4,
+        4
+      ]
+    },
+    {
+      "cell0": 7,
+      "node": "ImportFrom",
+      "name": null,
+      "lines": [
+        5,
+        5
+      ]
+    },
+    {
+      "cell0": 7,
+      "node": "Import",
+      "name": null,
+      "lines": [
+        6,
+        6
+      ]
+    },
+    {
+      "cell0": 7,
+      "node": "Import",
+      "name": null,
+      "lines": [
+        7,
+        7
+      ]
+    },
+    {
+      "cell0": 7,
+      "node": "FunctionDef",
+      "name": "_cfg",
+      "lines": [
+        10,
+        11
+      ]
+    },
+    {
+      "cell0": 7,
+      "node": "FunctionDef",
+      "name": "_csv",
+      "lines": [
+        14,
+        17
+      ]
+    },
+    {
+      "cell0": 7,
+      "node": "FunctionDef",
+      "name": "_thr",
+      "lines": [
+        20,
+        43
+      ]
+    },
+    {
+      "cell0": 7,
+      "node": "FunctionDef",
+      "name": "_vote",
+      "lines": [
+        46,
+        49
+      ]
+    },
+    {
+      "cell0": 7,
+      "node": "FunctionDef",
+      "name": "_probs",
+      "lines": [
+        52,
+        53
+      ]
+    },
+    {
+      "cell0": 7,
+      "node": "FunctionDef",
+      "name": "_exact",
+      "lines": [
+        56,
+        62
+      ]
+    },
+    {
+      "cell0": 7,
+      "node": "FunctionDef",
+      "name": "_rates",
+      "lines": [
+        65,
+        81
+      ]
+    },
+    {
+      "cell0": 7,
+      "node": "FunctionDef",
+      "name": "paired_auc_difference_ci",
+      "lines": [
+        84,
+        99
+      ]
+    },
+    {
+      "cell0": 7,
+      "node": "FunctionDef",
+      "name": "_fingerprint",
+      "lines": [
+        102,
+        108
+      ]
+    },
+    {
+      "cell0": 7,
+      "node": "FunctionDef",
+      "name": "_oof",
+      "lines": [
+        111,
+        119
+      ]
+    },
+    {
+      "cell0": 7,
+      "node": "FunctionDef",
+      "name": "_all_oof",
+      "lines": [
+        122,
+        129
+      ]
+    },
+    {
+      "cell0": 7,
+      "node": "FunctionDef",
+      "name": "_metrics",
+      "lines": [
+        132,
+        142
+      ]
+    },
+    {
+      "cell0": 7,
+      "node": "FunctionDef",
+      "name": "evaluate_revision_partition",
+      "lines": [
+        145,
+        208
+      ]
+    },
+    {
+      "cell0": 7,
+      "node": "FunctionDef",
+      "name": "_site_key",
+      "lines": [
+        211,
+        214
+      ]
+    },
+    {
+      "cell0": 7,
+      "node": "FunctionDef",
+      "name": "run_site_holdout",
+      "lines": [
+        217,
+        246
+      ]
+    },
+    {
+      "cell0": 7,
+      "node": "FunctionDef",
+      "name": "_raw_model",
+      "lines": [
+        249,
+        261
+      ]
+    },
+    {
+      "cell0": 7,
+      "node": "FunctionDef",
+      "name": "_stage_band",
+      "lines": [
+        264,
+        276
+      ]
+    },
+    {
+      "cell0": 7,
+      "node": "FunctionDef",
+      "name": "run_clinical_validation",
+      "lines": [
+        279,
+        381
+      ]
+    },
+    {
+      "cell0": 7,
+      "node": "FunctionDef",
+      "name": "revision_claims_check",
+      "lines": [
+        383,
+        397
+      ]
+    },
+    {
+      "cell0": 29,
+      "node": "ImportFrom",
+      "name": null,
+      "lines": [
+        1,
+        1
+      ]
+    },
+    {
+      "cell0": 29,
+      "node": "Import",
+      "name": null,
+      "lines": [
+        2,
+        2
+      ]
+    },
+    {
+      "cell0": 29,
+      "node": "Import",
+      "name": null,
+      "lines": [
+        3,
+        3
+      ]
+    },
+    {
+      "cell0": 29,
+      "node": "Import",
+      "name": null,
+      "lines": [
+        5,
+        5
+      ]
+    },
+    {
+      "cell0": 29,
+      "node": "Import",
+      "name": null,
+      "lines": [
+        6,
+        6
+      ]
+    },
+    {
+      "cell0": 29,
+      "node": "FunctionDef",
+      "name": "run_symptomatic_clinical333_v4",
+      "lines": [
+        9,
+        503
+      ]
+    }
+  ],
+  "omitted_module_level_nodes": [
+    {
+      "cell0": 1,
+      "node": "Expr",
+      "name": null,
+      "lines": [
+        2,
+        22
+      ],
+      "preview": "'\\nTEP-VOTE v2  |  nested, leakage-free, VST-normalised, fully nested-k version\\n====================================================================="
+    },
+    {
+      "cell0": 1,
+      "node": "ImportFrom",
+      "name": null,
+      "lines": [
+        23,
+        23
+      ],
+      "preview": "from __future__ import annotations"
+    },
+    {
+      "cell0": 1,
+      "node": "Import",
+      "name": null,
+      "lines": [
+        25,
+        25
+      ],
+      "preview": "import importlib.util"
+    },
+    {
+      "cell0": 1,
+      "node": "Import",
+      "name": null,
+      "lines": [
+        27,
+        27
+      ],
+      "preview": "import subprocess"
+    },
+    {
+      "cell0": 1,
+      "node": "Import",
+      "name": null,
+      "lines": [
+        28,
+        28
+      ],
+      "preview": "import sys"
+    },
+    {
+      "cell0": 1,
+      "node": "FunctionDef",
+      "name": "ensure",
+      "lines": [
+        31,
+        35
+      ],
+      "preview": "def ensure(pkgs):\n    for mod, pip_name in pkgs:\n        if importlib.util.find_spec(mod) is None:\n            print(f'Installing {pip_name} ...')\n   "
+    },
+    {
+      "cell0": 1,
+      "node": "Expr",
+      "name": null,
+      "lines": [
+        38,
+        42
+      ],
+      "preview": "ensure([('numpy', 'numpy'), ('pandas', 'pandas'), ('scipy', 'scipy'), ('sklearn', 'scikit-learn'), ('imblearn', 'imbalanced-learn'), ('xgboost', 'xgbo"
+    },
+    {
+      "cell0": 1,
+      "node": "Assign",
+      "name": null,
+      "lines": [
+        44,
+        44
+      ],
+      "preview": "os.environ['SCIPY_ARRAY_API'] = '1'"
+    },
+    {
+      "cell0": 1,
+      "node": "Expr",
+      "name": null,
+      "lines": [
+        96,
+        96
+      ],
+      "preview": "matplotlib.use('Agg')"
+    },
+    {
+      "cell0": 1,
+      "node": "Expr",
+      "name": null,
+      "lines": [
+        97,
+        97
+      ],
+      "preview": "warnings.filterwarnings('ignore', category=UserWarning)"
+    },
+    {
+      "cell0": 1,
+      "node": "Expr",
+      "name": null,
+      "lines": [
+        98,
+        98
+      ],
+      "preview": "warnings.filterwarnings('ignore', category=FutureWarning)"
+    },
+    {
+      "cell0": 1,
+      "node": "Assign",
+      "name": null,
+      "lines": [
+        197,
+        197
+      ],
+      "preview": "CFG = Config()"
+    },
+    {
+      "cell0": 1,
+      "node": "Assign",
+      "name": null,
+      "lines": [
+        198,
+        198
+      ],
+      "preview": "CFG.out_dir = os.path.join(CFG.data_dir, 'TEP_VOTE_PYDESEQ2_CVver4')"
+    },
+    {
+      "cell0": 1,
+      "node": "Assign",
+      "name": null,
+      "lines": [
+        199,
+        199
+      ],
+      "preview": "BASE_SEED = CFG.seed"
+    },
+    {
+      "cell0": 1,
+      "node": "If",
+      "name": null,
+      "lines": [
+        200,
+        201
+      ],
+      "preview": "if not np.isclose(CFG.svm_C, CFG.published_svm_C):\n    raise ValueError('SVM C provenance mismatch: reconcile code, saved model, and manuscript before"
+    },
+    {
+      "cell0": 1,
+      "node": "Assign",
+      "name": null,
+      "lines": [
+        202,
+        202
+      ],
+      "preview": "REP_DIR = os.path.join(CFG.out_dir, 'report_ver_4')"
+    },
+    {
+      "cell0": 1,
+      "node": "Assign",
+      "name": null,
+      "lines": [
+        203,
+        203
+      ],
+      "preview": "RUN_OPTIONAL_POSTRUN_SECTIONS = False"
+    },
+    {
+      "cell0": 1,
+      "node": "Assign",
+      "name": null,
+      "lines": [
+        205,
+        205
+      ],
+      "preview": "WEIGHTS = [CFG.w_svm, CFG.w_xgb, CFG.w_lgbm, CFG.w_lr, CFG.w_rf, CFG.w_et, CFG.w_cb, CFG.w_gb, CFG.w_mlp]"
+    },
+    {
+      "cell0": 1,
+      "node": "Assign",
+      "name": null,
+      "lines": [
+        215,
+        215
+      ],
+      "preview": "DEVICE = torch.device('cuda' if torch.cuda.is_available() else 'cpu')"
+    },
+    {
+      "cell0": 1,
+      "node": "Assign",
+      "name": null,
+      "lines": [
+        216,
+        216
+      ],
+      "preview": "log = logging.getLogger('tepvote')"
+    },
+    {
+      "cell0": 3,
+      "node": "Expr",
+      "name": null,
+      "lines": [
+        1,
+        5
+      ],
+      "preview": "'Sample identity and source-annotation audit for the unexecuted v4 notebook.\\n\\nDefinitions only: no counts are read and no output directories are cre"
+    },
+    {
+      "cell0": 5,
+      "node": "ImportFrom",
+      "name": null,
+      "lines": [
+        1,
+        1
+      ],
+      "preview": "from __future__ import annotations"
+    },
+    {
+      "cell0": 5,
+      "node": "Expr",
+      "name": null,
+      "lines": [
+        3,
+        9
+      ],
+      "preview": "'Leakage-free nested threshold calibration helpers for dat ver 4.\\n\\nThis source fragment is imported/concatenated after the original dat ver 1\\nimpor"
+    },
+    {
+      "cell0": 7,
+      "node": "Expr",
+      "name": null,
+      "lines": [
+        1,
+        1
+      ],
+      "preview": "'dat ver 4 revision validation helpers; definitions only, no analysis runs.'"
+    },
+    {
+      "cell0": 7,
+      "node": "ImportFrom",
+      "name": null,
+      "lines": [
+        2,
+        2
+      ],
+      "preview": "from __future__ import annotations"
+    },
+    {
+      "cell0": 29,
+      "node": "Assign",
+      "name": null,
+      "lines": [
+        506,
+        508
+      ],
+      "preview": "clinical_333_records, clinical_333_group_results, clinical_333_summary = run_symptomatic_clinical333_v4()"
+    }
+  ],
+  "checks": {
+    "compile_passed": true,
+    "all_function_AST_identical": true,
+    "all_function_source_identical": true,
+    "numerical_class_AST_and_source_identical": true,
+    "only_path_Config_fields_changed": true,
+    "no_import_time_training_or_install_or_mkdir": true,
+    "no_hardcoded_original_workspace": true,
+    "source_notebook_unchanged": true,
+    "dependency_complete_runtime_import_tested": false,
+    "runtime_import_limitation": "Environment lacks lightgbm,torch,xgboost,catboost,pydeseq2,shap. Packages were not installed. Ordinary import stops at missing lightgbm.",
+    "isolated_import_configuration_with_training_module_stubs_passed": true,
+    "configuration_creates_no_output_directory": true,
+    "configuration_clears_prior_run_state": true,
+    "soft_vote_and_metrics_real_numpy_sklearn_smoke_passed": true
+  },
+  "scope": {
+    "main": "Historical v4 full primary pipeline; v4 nested overrides differ from final v6 Table11.",
+    "nested_k_cv_legacy": "Original probability fitting routine retained for source provenance, not final corrected thresholds.",
+    "inner_select_k": "Unchanged legacy scoring fit behavior required by nested-v6.",
+    "run_symptomatic_clinical333_v4": "333source-record frozen scoring; finalknownrecordexclusions applied by wrapper."
+  },
+  "legacy_alias_caveat": "repeated_nested_cv_legacy retains the original body, dynamically resolving nested_k_cv through module globals. It is a source-provenance alias, not an independent legacy repeat runner after v4 overrides; final nested-v6 uses dedicated orchestration."
+}

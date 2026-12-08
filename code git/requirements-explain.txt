@@ -1,0 +1,5 @@
+-r requirements-training.txt
+shap==0.51.0
+mygene>=3.2,<4
+# Historical UMAP version was not recorded; this enables new visualizations.
+umap-learn>=0.5,<0.6

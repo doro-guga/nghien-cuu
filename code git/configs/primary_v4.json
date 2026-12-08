@@ -1,0 +1,15 @@
+{
+  "workflow": "primary-v4",
+  "project_root": "..",
+  "data_dir": "../data/local",
+  "input_run_root": "../data/verified",
+  "symbol_map": "../data/verified/ensembl_to_symbol.csv",
+  "raw_count_csv": "../data/raw/GSE183635_TEP_Count_Matrix.csv",
+  "clinical_metadata_csv": "../data/raw/clinical_metadata.csv",
+  "geo_metadata_csv": "../data/raw/geo_metadata.csv",
+  "out_dir": "../runs/primary_v4",
+  "device": "cpu",
+  "resume": false,
+  "svm_C": 0.1,
+  "published_svm_C": 0.1
+}

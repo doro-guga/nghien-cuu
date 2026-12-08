@@ -1,0 +1,3 @@
+# Preserve the exact bytes recorded in provenance and checksum manifests.
+# Automatic newline conversion would invalidate archived-source/result hashes.
+* -text

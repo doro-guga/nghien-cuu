@@ -1,0 +1,40 @@
+{
+  "source": "python_desque2_lung/Binary/data/TEP_VOTE_PYDESEQ2_CVver6/nested_cv_only/run_20261201_201147_529751/source_nested_cell.py",
+  "source_sha256": "858188d8514ce9f7c7a1af370e71235ec3f09c5d15aa7e5b2df62e45f8f5f8a0",
+  "destination": "src/tepvote/nested.py",
+  "preserved_functions": [
+    {
+      "name": "_v6_sha",
+      "ast_sha256": "a93675d302ac6d9cc2a1b9b91cfb334ba1cc802c774292d06c1777936d9b5f33",
+      "ast_identical": true
+    },
+    {
+      "name": "_v6_preserve_rng",
+      "ast_sha256": "915d43eddebd5ac7bca200dc68602f22a9a751f19546d554f57c90594d581cb2",
+      "ast_identical": true
+    },
+    {
+      "name": "_v6_training_data",
+      "ast_sha256": "2e199f08386d6c8e40cc9fe84dc402296e1feb9bc953460e428cfc7b5daf04d5",
+      "ast_identical": true
+    },
+    {
+      "name": "_v6_metrics",
+      "ast_sha256": "ff507706af1e4293234cf8e47b6ba7d7c312914da456c7ead1e9b32ec90d3e8b",
+      "ast_identical": true
+    },
+    {
+      "name": "_v6_mean_sd",
+      "ast_sha256": "d25aa58e98d908536ac2ce593c9cb5071c058daa643c48014c32e25756510af2",
+      "ast_identical": true
+    }
+  ],
+  "numerical_loop_ast_sha256": "cbce0bd904bc43da9c66aa28cc73925e5eb1c634ada8b76bcc268f421e89ae3b",
+  "numerical_loop_ast_identical": true,
+  "changes": [
+    "Imports resolve the organized engine instead of executing notebook text.",
+    "Input validation and explicit configuration precede execution.",
+    "Source exports and provenance refer to package modules.",
+    "No change to scoring fits, seed schedule, threshold calibration, metric loops or grid construction."
+  ]
+}

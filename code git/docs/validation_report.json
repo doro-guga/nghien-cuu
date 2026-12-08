@@ -1,0 +1,50 @@
+{
+  "prepared_on": "2026-12-07",
+  "tests": {
+    "command": "python -B -m pytest -q -p no:cacheprovider tests",
+    "passed": 20,
+    "failed": 0,
+    "coverage": [
+      "Verified count-file fingerprints, raw-integer contract and sample manifest order",
+      "Portable configuration paths and protection against overwriting existing results",
+      "Wilson intervals against an independent implementation",
+      "Balanced accuracy from unrounded confusion-matrix rates",
+      "Tie-preserving weighted ROC/bootstrap arithmetic and paired model resampling",
+      "Distinct five-fold and pooled-repeat summary definitions",
+      "Detection of incomplete fold results and changed reference files",
+      "Preserved engine functions and v6 numerical loop AST hashes",
+      "Frozen primary-to-clinical naming and vote-weight metadata",
+      "Institution-13 evaluation-only exclusion and complete threshold export"
+    ]
+  },
+  "repository_checks": {
+    "active_python_sources_parsed": 18,
+    "valid_output_free_notebooks": 99,
+    "reference_files_checksum_verified": 45,
+    "original_source_files_hash_checked_unchanged": 197,
+    "distinct_archived_sources": 129,
+    "preserved_engine_functions": 116,
+    "preserved_engine_model_classes": 2,
+    "preserved_v6_numerical_loop": true,
+    "recorded_training_inputs_valid": true,
+    "training_input_rows": 728,
+    "training_cases": 416,
+    "training_controls": 312,
+    "training_raw_gene_columns": 5440,
+    "regenerated_nested_summaries_match_saved_reference_at_absolute_tolerance": 1e-12,
+    "wheel_build_without_dependency_download": "passed",
+    "git_branch": "main",
+    "git_longpaths_enabled": true,
+    "local_inputs_and_generated_artifacts_ignored": true
+  },
+  "not_run": [
+    "Fresh DESeq2/model training or primary/site/clinical prediction on the study data",
+    "Full study bootstrap rerun",
+    "Dependency-complete import of the training engine in this interpreter",
+    "Secondary cohort model refit or final-result provenance reconciliation",
+    "Manuscript or reviewer-letter editing",
+    "Git commit, remote configuration or push"
+  ],
+  "runtime_limit": "The interpreter used for packaging lacks the large training libraries. Engine configuration was additionally smoke-tested using explicit training-module stubs and real NumPy/scikit-learn; this is not a dependency-complete training test.",
+  "secondary_result_limit": "Saved secondary runs do not match the manuscript's 87.88% AUC. Conflicting secondary numerical tables are not labeled as final reference results; see data_provenance.md."
+}

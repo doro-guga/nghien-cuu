@@ -1,0 +1,11 @@
+Class,Variable,n,n_errors,test,p,p_Holm
+NSCLC: false negatives,age_bin,105,13,chi2,0.390655367290457,1.0
+NSCLC: false negatives,Sex,105,13,chi2,0.13958948097568216,1.0
+NSCLC: false negatives,inst,105,13,chi2,0.49786304415418514,1.0
+NSCLC: false negatives,libsize_tertile,105,13,chi2,0.539923359921697,1.0
+NSCLC: false negatives,Age (continuous),104,13,Mann-Whitney (age of errors vs correct),0.17914323679485267,1.0
+Control: false positives,age_bin,78,5,chi2,0.8073594525504041,1.0
+Control: false positives,Sex,78,5,chi2,0.5335252367076784,1.0
+Control: false positives,inst,78,5,chi2,0.8455786276141632,1.0
+Control: false positives,libsize_tertile,78,5,chi2,0.3413430604660739,1.0
+Control: false positives,Age (continuous),75,5,Mann-Whitney (age of errors vs correct),0.23405195866371853,1.0

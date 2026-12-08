@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tepvote"
+version = "0.1.0"
+description = "TEP-VOTE platelet RNA classification and revision analysis workflows"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "numpy>=2.0,<3",
+  "pandas>=2.2,<3",
+  "scipy>=1.14,<2",
+  "scikit-learn>=1.6,<1.8",
+]
+
+[project.optional-dependencies]
+train = [
+  "imbalanced-learn>=0.14,<0.15",
+  "xgboost>=3.2,<3.3",
+  "lightgbm>=4.6,<4.7",
+  "catboost>=1.2,<1.3",
+  "pydeseq2>=0.5.4,<0.6",
+  "torch>=2.12,<2.13",
+  "statsmodels>=0.14,<0.15",
+  "matplotlib>=3.10,<4",
+  "seaborn>=0.13,<0.14",
+  "joblib>=1.4,<2",
+  "tqdm>=4.66,<5",
+]
+explain = ["shap>=0.51,<0.52", "mygene>=3.2,<4", "umap-learn>=0.5,<0.6"]
+dev = ["pytest>=8,<10", "nbformat>=5.10,<6", "statsmodels>=0.14,<0.15"]
+
+[project.scripts]
+tepvote = "tepvote.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-ra"

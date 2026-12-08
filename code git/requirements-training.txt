@@ -1,0 +1,17 @@
+# Versions recorded for the completed v6 numerical run where available.
+# This is a recorded-version specification, not a cross-platform solver lock.
+numpy==2.3.5
+pandas==2.2.3
+scikit-learn==1.6.1
+imbalanced-learn==0.14.0
+pydeseq2==0.5.4
+torch==2.12.0
+xgboost==3.2.0
+lightgbm==4.6.0
+catboost==1.2.10
+scipy>=1.14,<2
+statsmodels>=0.14,<0.15
+matplotlib>=3.10,<4
+seaborn>=0.13,<0.14
+joblib>=1.4,<2
+tqdm>=4.66,<5

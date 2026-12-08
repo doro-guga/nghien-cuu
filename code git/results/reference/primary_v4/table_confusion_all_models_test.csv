@@ -1,0 +1,13 @@
+,TP,TN,FP,FN,n_pos,n_neg
+Deep MLP,92,68,10,13,105,78
+XGBoost,89,73,5,16,105,78
+SVM,91,71,7,14,105,78
+CatBoost,87,73,5,18,105,78
+LightGBM,87,73,5,18,105,78
+Gradient Boosting,84,75,3,21,105,78
+Logistic Regression,90,68,10,15,105,78
+Extra Trees,94,71,7,11,105,78
+Random Forest,86,74,4,19,105,78
+LDA,82,73,5,23,105,78
+ANN,92,69,9,13,105,78
+TEP-VOTE,92,73,5,13,105,78

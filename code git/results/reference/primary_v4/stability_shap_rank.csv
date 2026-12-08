@@ -1,0 +1,11 @@
+Item,Spearman,Jaccard top-18
+SVM,0.180 ± 0.060,0.151 ± 0.076
+XGBoost,0.530 ± 0.038,0.511 ± 0.095
+LightGBM,0.496 ± 0.041,0.474 ± 0.084
+Logistic Regression,0.505 ± 0.054,0.329 ± 0.036
+Random Forest,0.843 ± 0.018,0.556 ± 0.084
+Extra Trees,0.891 ± 0.010,0.752 ± 0.090
+CatBoost,0.557 ± 0.070,0.478 ± 0.059
+Gradient Boosting,0.602 ± 0.037,0.512 ± 0.094
+Deep MLP,0.191 ± 0.045,0.121 ± 0.062
+Consensus score,0.732 ± 0.021,0.498 ± 0.086

@@ -1,0 +1,20 @@
+{
+  "workflow": "nested-v6",
+  "project_root": "..",
+  "data_dir": "../data/local",
+  "input_run_root": "../data/verified",
+  "out_dir": "../runs/nested_v6",
+  "device": "cpu",
+  "seeds": [42, 1, 2],
+  "seed": 42,
+  "resume": false,
+  "inner_full": true,
+  "inner_splits": 3,
+  "n_splits": 5,
+  "inner_k_stride": 5,
+  "sfs_start": 10,
+  "sfs_step": 1,
+  "sfs_max": 250,
+  "svm_C": 0.1,
+  "published_svm_C": 0.1
+}

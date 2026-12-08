@@ -1,0 +1,6 @@
+# Base environment: inspection, saved-score summaries and frozen statistics.
+# Use requirements-training.txt for model fitting.
+numpy>=2.0,<3
+pandas>=2.2,<3
+scipy>=1.14,<2
+scikit-learn>=1.6,<1.8

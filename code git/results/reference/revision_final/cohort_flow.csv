@@ -1,0 +1,11 @@
+analysis,stage,N,excluded_at_stage,n_cases,n_controls
+symptomatic_validation,all_clinical_source_records,333,0,,
+symptomatic_validation,eight_groups_before_exclusions,307,26,,
+symptomatic_validation,eight_groups_after_dedup_and_overlap_removal,304,3,,
+former_sarcoma_separate,reported_separately,26,0,,
+baseline,evaluation_after_exclusion,183,0,105,78
+exclude_cross_split,evaluation_after_exclusion,180,3,102,78
+exclude_conflicting_control,evaluation_after_exclusion,182,1,105,77
+site13_holdout,original_evaluation,434,0,166,268
+site13_holdout,evaluation_after_L180_removal,433,1,165,268
+site13_holdout,development_unchanged,475,0,355,120

@@ -1,0 +1,4 @@
+scenario,N,n_cases,n_controls,AUC,AUC_pct,removed_N,model_refit,threshold_refit
+baseline,183,105,78,0.962026862026862,96.2026862026862,0,False,False
+exclude_cross_split,180,102,78,0.960910005027652,96.0910005027652,3,False,False
+exclude_conflicting_control,182,105,77,0.962152133580705,96.2152133580705,1,False,False
